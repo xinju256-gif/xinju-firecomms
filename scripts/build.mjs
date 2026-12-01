@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
@@ -31,6 +32,7 @@ for (const [source,destination] of [['style.css','assets/css/style.css'],['main.
 }
 const articlesDir=path.join(root,'content/articles');
 const articles=[];
+const news = JSON.parse(fs.readFileSync(path.join(root, 'content/firecomms-news.json'), 'utf8'));
 if(fs.existsSync(articlesDir)) for(const file of fs.readdirSync(articlesDir).filter(f=>f.endsWith('.md'))) {
   const {data,content}=matter(fs.readFileSync(path.join(articlesDir,file),'utf8'));
   if(data.draft === true || data.title === '后台发布测试') continue;
@@ -47,9 +49,11 @@ function enhanceHeader(html) {
  const english=/<html[^>]*lang=["']en/i.test(html);
  const label=english?'Technical Articles':'技术文章';
  const url=english?'/en/articles/':'/articles/';
+ const newsroom=english?'/en/news/':'/news/';
+ const newsLabel=english?'News':'原厂动态';
  html=html.replace(/<li class="nav-item"><a class="nav-link" href="(?:\/en)?\/articles\/">[^<]*<\/a><\/li>/g,'');
- html=html.replace(/(<ul class="nav-list">)/,`$1<li class="nav-item"><a class="nav-link" href="${url}">${label}</a></li>`);
- html=html.replace(/(<div class="mobile-menu"[^]*?)(<a href="index.html")/,`$1<a href="${url}">${label}</a>$2`);
+ html=html.replace(/(<ul class="nav-list">)/,`$1<li class="nav-item"><a class="nav-link" href="${url}">${label}</a></li><li class="nav-item"><a class="nav-link" href="${newsroom}">${newsLabel}</a></li>`);
+ html=html.replace(/(<div class="mobile-menu"[^]*?)(<a href="index.html")/,`$1<a href="${url}">${label}</a><a href="${newsroom}">${newsLabel}</a>$2`);
  return html;
 }
 function sharedHeader(english,alternate) {
@@ -74,7 +78,8 @@ function matchingPdf(model, officialLinks = []) {
   });
   const product = modelNames.has(model.toUpperCase()) && catalog.findProduct(model);
   const datasheet = product && catalog.datasheetPath(product, model);
-  return officialPdf || (datasheet && fs.existsSync(path.join(out, datasheet.slice(1))) ? datasheet : '');
+  return (/^https:\/\//.test(datasheet) ? datasheet : '') || officialPdf ||
+    (datasheet && fs.existsSync(path.join(out, datasheet.slice(1))) ? datasheet : '');
 }
 
 function pdfLink(model, english, officialLinks) {
@@ -136,7 +141,7 @@ function page(title,description,url,body,structured='',english=false,alternate='
  const zh=english?alternate:url,en=english?url:alternate;
  const company=english?'Shanghai SIMACITY Technology Co., Ltd.':'上海芯聚电子科技有限公司';
  const address=english?'Suite I, 22/F, Building 726, Huarmin Harmonie International, West Yan’an Road, Changning District, Shanghai, China':'上海市长宁区延安西路华敏翰尊国际726栋22楼I座';
- return `<!doctype html><html lang="${english?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | Firecomms SIMACITY</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${url}"><link rel="alternate" hreflang="zh-CN" href="${base}${zh}"><link rel="alternate" hreflang="en" href="${base}${en}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/article-style.css">${url==='/articles/'||url==='/en/articles/'?'<link rel="stylesheet" href="/article-list.css?v=20261126-title-rows">':''}<link rel="stylesheet" href="/site-nav-fix.css"><link rel="stylesheet" href="/company-info.css">${structured}</head><body class="article-page">${sharedHeader(english,alternate)}<main>${body}</main><footer><div class="wrap">${company}<br>${address}<br><a href="tel:+862162271972">+86 21 6227 1972</a> · <a href="mailto:firecomms@simacity.com.cn">firecomms@simacity.com.cn</a><br><a href="https://www.firecomms.com/" target="_blank" rel="noopener noreferrer">${english?'Firecomms Official Website':'Firecomms 原厂官网'} ↗</a> · <a href="${cert}" target="_blank" rel="noopener noreferrer">${english?'Authorization Certificate (PDF)':'原厂代理证（PDF）'} ↗</a></div><div class="site-icp" style="text-align:center;padding:16px 24px;font-size:14px;line-height:1.7"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-underline-offset:4px">沪ICP备2026013493号-2</a></div></footer><script src="/main.js?v=20261118-fr50d" defer></script></body></html>`;
+ return `<!doctype html><html lang="${english?'en':'zh-CN'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | Firecomms SIMACITY</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="${base}${url}"><link rel="alternate" hreflang="zh-CN" href="${base}${zh}"><link rel="alternate" hreflang="en" href="${base}${en}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/article-style.css">${/^\/(?:en\/)?(?:articles|news)\/$/.test(url)?'<link rel="stylesheet" href="/article-list.css?v=20261126-title-rows">':''}<link rel="stylesheet" href="/site-nav-fix.css"><link rel="stylesheet" href="/company-info.css">${structured}</head><body class="article-page">${sharedHeader(english,alternate)}<main>${body}</main><footer><div class="wrap">${company}<br>${address}<br><a href="tel:+862162271972">+86 21 6227 1972</a> · <a href="mailto:firecomms@simacity.com.cn">firecomms@simacity.com.cn</a><br><a href="https://www.firecomms.com/" target="_blank" rel="noopener noreferrer">${english?'Firecomms Official Website':'Firecomms 原厂官网'} ↗</a> · <a href="${cert}" target="_blank" rel="noopener noreferrer">${english?'Authorization Certificate (PDF)':'原厂代理证（PDF）'} ↗</a></div><div class="site-icp" style="text-align:center;padding:16px 24px;font-size:14px;line-height:1.7"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-underline-offset:4px">沪ICP备2026013493号-2</a></div></footer><script src="/main.js?v=20261118-fr50d" defer></script></body></html>`;
 }
 for(const english of [false,true]) {
  const list=english?enArticles:articles;
@@ -154,7 +159,31 @@ for(const english of [false,true]) {
   write(`${a.url.slice(1)}index.html`,page(a.title,a.description,a.url,`<div class="wrap detail"><a class="back" href="${prefix}">← ${english?'Back to technical articles':'返回技术文章'}</a><article class="paper"><time datetime="${a.date}">${english?a.date.slice(0,10):escape(a.displayDate)}</time><h1>${escape(a.title)}</h1><p class="article-service">${brandRelationship(english)}</p>${a.description?`<p class="summary">${escape(a.description)}</p>`:''}${a.image?`<img class="article-cover" src="${escape(a.image)}" alt="${escape(a.title)}">`:''}<div class="prose">${a.body}</div>${inquiry.resources}</article><aside class="cta"><div><p>${english?'Share your link conditions, quantity or sample needs.':'请补充链路工况、数量或样品需求。'}</p></div><a class="button" href="${escape(inquiry.href)}">${escape(inquiry.question)}</a><a href="${escape(mail)}">${english?'Email us':'邮件咨询'}</a><a href="tel:+862162271972">${english?'Call us':'电话咨询'}</a></aside></div>`,`<script type="application/ld+json">${schema}</script>`,english,counterpart));
  }
 }
-// Add an entry at build time, without replacing tracked existing page source.
+const newsUrls = [];
+for (const english of [false, true]) {
+ const prefix = english ? '/en/news/' : '/news/';
+ const alternate = english ? '/news/' : '/en/news/';
+ const heading = english ? 'Firecomms News and Events' : 'Firecomms 原厂动态';
+ const description = english ? 'Firecomms announcements, trade events and technical updates.' : 'Firecomms 飞尔康发布的展会、产品和技术动态。';
+ const cards = news.map(post => `<article class="article-title-row"><h2><a href="${prefix}${post.slug}/">${escape(english ? post.titleEn : post.title)}</a></h2><time datetime="${post.date}">${post.date}</time></article>`).join('');
+ write(prefix.slice(1) + 'index.html', page(heading, description, prefix,
+  `<section class="article-hero"><div class="wrap"><h1>${heading}</h1><p>${description}</p></div></section><section class="wrap listing"><div class="article-title-list">${cards}</div></section>`,
+  '', english, alternate));
+ newsUrls.push(prefix);
+ for (const post of news) {
+  const url = prefix + post.slug + '/';
+  const title = english ? post.titleEn : post.title;
+  const summary = english ? post.summaryEn : post.summary;
+  const products = (post.models || []).map(model => `<li><a href="${catalog.modelPageHref(!english, model)}">${escape(model)}</a></li>`).join('');
+  const related = products ? `<ul class="related-models">${products}</ul>` : '';
+  write(url.slice(1) + 'index.html', page(title, summary, url,
+   `<div class="wrap detail"><a class="back" href="${prefix}">${english ? 'Back to news' : '返回原厂动态'}</a><article class="paper"><time datetime="${post.date}">${post.date}</time><h1>${escape(title)}</h1><p>${escape(summary)}</p>${related}<p><a class="button" href="${escape(post.source)}">${english ? 'Read the original at Firecomms' : '阅读 Firecomms 原文'}</a></p></article></div>`,
+   '', english, alternate + post.slug + '/'));
+  newsUrls.push(url);
+ }
+}
+
+// Add entries at build time, without replacing tracked existing page source.
 for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.readdirSync(path.join(out,'en')).filter(f=>f.endsWith('.html')).map(f=>'en/'+f)]) {
  const file=path.join(out,name);let html=fs.readFileSync(file,'utf8');
  html=enhanceHeader(html);
@@ -167,8 +196,14 @@ sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/firecomms-cn\.com\/articles\/[^]
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/articles/</loc></url>${articles.map(a=>`<url><loc>${base}${a.url}</loc><lastmod>${a.date.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/en/articles/</loc></url>${enArticles.map(a=>`<url><loc>${base}${a.url}</loc></url>`).join('')}</urlset>`);
 const modelUrls = [false, true].flatMap(english => catalogModels.map(model => catalog.modelPageHref(!english, model)));
-sitemap=sitemap.replace('</urlset>', modelUrls.map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
+sitemap=sitemap.replace('</urlset>', [...modelUrls, ...newsUrls].map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
 write('sitemap.xml',sitemap);
+let commit = process.env.COMMIT_REF;
+if (!commit) {
+ try { commit = execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim(); }
+ catch { commit = null; }
+}
+write('release.json', JSON.stringify({commit, manufacturerModels: catalog.products.filter(product => product.manufacturerSource).length, news: news.length}) + '\n');
 // Admin remains reachable; no forced catch-all rewrite is installed.
 let robots=fs.existsSync(path.join(root,'robots.txt'))?fs.readFileSync(path.join(root,'robots.txt'),'utf8'):'User-agent: *\nAllow: /\n';
 if(!robots.includes('Disallow: /admin/')) robots=robots.replace('User-agent: *','User-agent: *\nDisallow: /admin/');

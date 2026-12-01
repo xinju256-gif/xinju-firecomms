@@ -1109,9 +1109,9 @@
           var href = this.getAttribute('href') || '';
           targetLang = /(^|\/)en\//.test(href) || /english/i.test(this.textContent) ? 'en' : 'zh';
         }
-        if (/\/articles(?:\/|$)/.test(window.location.pathname)) {
+        if (/\/(?:articles|news)(?:\/|$)/.test(window.location.pathname)) {
           var alternate = document.querySelector('link[rel="alternate"][hreflang="' + (targetLang === 'en' ? 'en' : 'zh-CN') + '"]');
-          window.location.href = alternate ? alternate.getAttribute('href') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
+          window.location.href = alternate ? alternate.getAttribute('href').replace(/^https:\/\/firecomms-cn\.com(?=\/)/, '') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
           return;
         }
         var parts = window.location.pathname.split('/').filter(Boolean);
@@ -1121,8 +1121,7 @@
         params.set('v', '20261118-bilingual');
         if (filename === 'product-detail.html' || params.has('lang')) params.set('lang', targetLang);
         var search = params.toString();
-        // Articles currently have Chinese content only; language buttons lead to the corresponding home.
-        var hash = /\/articles(?:\/|$)/.test(window.location.pathname) ? '' : window.location.hash;
+        var hash = window.location.hash;
         window.location.href = (targetLang === 'en' ? '/en/' : '/') + filename + (search ? '?' + search : '') + hash;
       });
     });

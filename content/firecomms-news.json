@@ -1,0 +1,126 @@
+[
+  {
+    "slug": "firecomms-exhibiting-at-pcim-expo-2026",
+    "source": "https://www.firecomms.com/events/firecomms-exhibiting-at-pcim-expo-2026/",
+    "date": "2026-06-09",
+    "category": "events",
+    "title": "Firecomms 参展 PCIM Expo 2026",
+    "titleEn": "Firecomms Exhibiting at PCIM Expo 2026",
+    "summary": "Firecomms 在展会上展示用于高功率、高电压设备的光通信方案，重点是强干扰工况下的信号传输。",
+    "summaryEn": "Firecomms showcased optical communication for high-power and high-voltage equipment, with an emphasis on signaling in electrically noisy environments."
+  },
+  {
+    "slug": "firecomms-to-attend-apec-2026",
+    "source": "https://www.firecomms.com/events/firecomms-to-attend-apec-2026/",
+    "date": "2026-03-22",
+    "category": "events",
+    "title": "Firecomms 参加 APEC 2026",
+    "titleEn": "Firecomms to attend APEC 2026",
+    "summary": "Firecomms 公布了 2026 年参加应用电力电子会议暨展览的安排。活动于 3 月 22 至 26 日在得克萨斯州圣安东尼奥举行。",
+    "summaryEn": "Firecomms announced its participation in the Applied Power Electronics Conference and Exposition, held March 22–26 in San Antonio, Texas."
+  },
+  {
+    "slug": "galvanic-isolation-and-emi-emc-immunity-between-switch-and-controller-in-mid-to-large-drive-applications-with-plastic-optical-fiber",
+    "source": "https://www.firecomms.com/news/galvanic-isolation-and-emi-emc-immunity-between-switch-and-controller-in-mid-to-large-drive-applications-with-plastic-optical-fiber/",
+    "date": "2025-07-01",
+    "category": "news",
+    "title": "中大型驱动系统中的 POF 隔离与抗干扰",
+    "titleEn": "Galvanic Isolation and EMI/EMC Immunity between Switch and Controller in Mid-to-Large Drive Applications with Plastic Optical Fiber",
+    "summary": "这篇原厂文章讨论如何在功率开关与控制器之间使用塑料光纤实现电气隔离，并减少电磁干扰对信号链路的影响。",
+    "summaryEn": "This technical note examines plastic optical fiber between power switches and controllers, focusing on galvanic isolation and immunity to electromagnetic interference."
+  },
+  {
+    "slug": "join-firecomms-at-pcim-europe-2025",
+    "source": "https://www.firecomms.com/events/join-firecomms-at-pcim-europe-2025/",
+    "date": "2025-05-06",
+    "category": "events",
+    "title": "Firecomms 参加 PCIM Europe 2025",
+    "titleEn": "Join Firecomms at PCIM Europe 2025",
+    "summary": "Firecomms 公布了 PCIM Europe 2025 的参展安排。展会聚焦电力电子、驱动技术、可再生能源与能源管理。",
+    "summaryEn": "Firecomms announced its participation in PCIM Europe 2025, a trade exhibition for power electronics, drives, renewable energy and energy management."
+  },
+  {
+    "slug": "visit-us-at-electronica-12th---15th-november-2024",
+    "source": "https://www.firecomms.com/news/visit-us-at-electronica-12th---15th-november-2024/",
+    "date": "2024-11-05",
+    "category": "news",
+    "title": "Firecomms 参加慕尼黑 electronica 2024",
+    "titleEn": "Visit us at Electronica 12th - 15th November 2024",
+    "summary": "Firecomms 公布了 11 月 12 至 15 日在德国慕尼黑展览中心举办的 electronica 2024 参展安排。",
+    "summaryEn": "Firecomms announced its participation in electronica 2024, which took place November 12–15 at the Munich trade fair center."
+  },
+  {
+    "slug": "tech-briefs-by-firecomms",
+    "source": "https://www.firecomms.com/news/tech-briefs-by-firecomms/",
+    "date": "2023-11-24",
+    "category": "news",
+    "title": "Firecomms 技术简报：RCLED",
+    "titleEn": "TECH BRIEFS BY FIRECOMMS",
+    "summary": "技术简报介绍谐振腔发光二极管（RCLED），以及它与普通 LED 和垂直腔面发射激光器的关系。",
+    "summaryEn": "This brief introduces resonant-cavity light-emitting diodes and explains their relationship to conventional LEDs and vertical-cavity surface-emitting lasers."
+  },
+  {
+    "slug": "join-firecomms-at-pcim-europe",
+    "source": "https://www.firecomms.com/events/join-firecomms-at-pcim-europe/",
+    "date": "2023-05-09",
+    "category": "events",
+    "title": "Firecomms 参加 PCIM Europe 2023",
+    "titleEn": "Join Firecomms at PCIM Europe",
+    "summary": "Firecomms 公布了 PCIM Europe 2023 的参展安排。原文记录了这次电力电子行业展会的信息。",
+    "summaryEn": "Firecomms announced its attendance at the 2023 edition of the PCIM Europe power electronics exhibition."
+  },
+  {
+    "slug": "firecomms-present-their-latest-product--smi-transceivers-for-data-links-over-plastic-optic-fiber--pof-",
+    "source": "https://www.firecomms.com/news/firecomms-present-their-latest-product--smi-transceivers-for-data-links-over-plastic-optic-fiber--pof-/",
+    "date": "2023-04-11",
+    "category": "news",
+    "title": "Firecomms 发布用于塑料光纤链路的 SMI 收发器",
+    "titleEn": "Firecomms present their latest product; SMI Transceivers for data links over Plastic Optic Fiber (POF)",
+    "summary": "Firecomms 发布面向 POF 数据链路的 SMI 收发器系列。选型时可通过型号页核对接收极性及对应规格书。",
+    "summaryEn": "Firecomms announced SMI transceivers for POF data links. Check the individual part pages for receive polarity and the associated datasheet.",
+    "models": [
+      "FE50MSIR",
+      "FE50MSNR"
+    ]
+  },
+  {
+    "slug": "firecomms-partner-with-litho-circuits-for-the-development-of-their-own-component-libraries-in-order-to-improve-customer-experience",
+    "source": "https://www.firecomms.com/news/firecomms-partner-with-litho-circuits-for-the-development-of-their-own-component-libraries-in-order-to-improve-customer-experience/",
+    "date": "2023-02-14",
+    "category": "news",
+    "title": "Firecomms 与 Litho Circuits 合作提供 Altium 封装库",
+    "titleEn": "Firecomms partner with Litho Circuits for the development of their own component libraries in order to improve customer experience",
+    "summary": "双方合作为 Firecomms 器件提供 Altium PCB 封装，以便设计人员将器件纳入板级设计。",
+    "summaryEn": "The partnership made Altium PCB footprints available for Firecomms components, helping engineers incorporate the devices into board designs."
+  },
+  {
+    "slug": "visit-us-at-electronica-15-18-november-2022",
+    "source": "https://www.firecomms.com/events/visit-us-at-electronica-15-18-november-2022/",
+    "date": "2022-11-15",
+    "category": "events",
+    "title": "Firecomms 参加慕尼黑 electronica 2022",
+    "titleEn": "Visit us at Electronica 15-18 November 2022",
+    "summary": "Firecomms 公布了 11 月 15 至 18 日在德国慕尼黑展览中心举办的 electronica 2022 参展信息。",
+    "summaryEn": "Firecomms announced its participation in electronica 2022, held November 15–18 at the Munich trade fair center."
+  },
+  {
+    "slug": "wide-bandgap-power-converters-with-easy-to-use-inverter-development-modules-",
+    "source": "https://www.firecomms.com/news/wide-bandgap-power-converters-with-easy-to-use-inverter-development-modules-/",
+    "date": "2021-05-14",
+    "category": "news",
+    "title": "Imperix 在宽禁带逆变器开发模块中采用 RedLink®",
+    "titleEn": "Wide-bandgap power converters with easy-to-use inverter development modules.",
+    "summary": "这则应用动态介绍了 Imperix 在电力电子开发平台中使用 Firecomms RedLink® 光器件。",
+    "summaryEn": "This application update describes the use of Firecomms RedLink® optical devices in Imperix power electronics development hardware."
+  },
+  {
+    "slug": "firecomms-partners-with-acal-bfi-to-provide-optical-devices-and-pof-transceivers-to-european-customers",
+    "source": "https://www.firecomms.com/news/firecomms-partners-with-acal-bfi-to-provide-optical-devices-and-pof-transceivers-to-european-customers/",
+    "date": "2017-01-13",
+    "category": "news",
+    "title": "Firecomms 与 Acal BFi 合作服务欧洲客户",
+    "titleEn": "Firecomms partners with Acal BFi to provide optical devices and POF transceivers to European customers",
+    "summary": "Firecomms 新闻归档记录了与 Acal BFi 建立合作，为欧洲客户供应光器件和 POF 收发器。",
+    "summaryEn": "The Firecomms archive records a partnership with Acal BFi to supply optical devices and POF transceivers to European customers."
+  }
+]

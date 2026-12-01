@@ -910,6 +910,71 @@
     return out;
   }
 
+  var manufacturerProducts = typeof module === 'object' && module.exports
+    ? require('./firecomms-manufacturer-catalog.js') : (window.firecommsManufacturerCatalog || []);
+  var manufacturerLabels = {
+    'RedLink Transmitter': ['redlink', 'RedLink® 光发射器'],
+    'RedLink Receiver': ['redlink', 'RedLink® 光接收器'],
+    'RedLink Transceiver': ['redlink', 'RedLink® 光收发器'],
+    'OptoLock Transceiver': ['optolock', 'OptoLock® 光收发器'],
+    'LC Transceiver': ['lc', 'LC 光收发器'],
+    'SMI': ['pof', 'SMI 光收发器', 'SMI Fiber Optic Transceiver'],
+    'Evaluation board': ['kit', '评估板'],
+    'Fast Ethernet media converter': ['pof', '百兆以太网光电转换器'],
+    'Fast Ethernet POF switch': ['pof', '百兆 POF 光纤交换机'],
+    'Obsolete product': ['obsolete', '原厂停产型号'],
+    'Plastic Optical Fiber (POF)': ['accessory', '塑料光纤（POF）'],
+    'Cable Assemblies': ['accessory', '成品光纤线缆'],
+    'SMI Passives': ['accessory', 'SMI 无源配件']
+  };
+  var manufacturerLifecycle = {
+    'Recommended for new designs': '原厂推荐用于新设计',
+    'Not recommended for new designs': '原厂不推荐用于新设计',
+    'Obsolete': '原厂已停产'
+  };
+
+  manufacturerProducts.forEach(function (record) {
+    var family = manufacturerLabels[record.family] || ['accessory', '光纤配件'];
+    var id = record.id;
+    var existing = PRODUCT_DATA.find(function (product) { return product.id === id; });
+    var rateText = record.rate || '';
+    var speeds = Array.from(rateText.matchAll(/(\d+(?:\.\d+)?)/g), function (match) { return Number(match[1]); });
+    if (rateText === 'GigE') speeds = [1000];
+    if (existing && speeds.length) existing.rates = [...new Set([existing.rate, ...speeds])];
+    var product = existing || {
+      id: id,
+      series: family[0],
+      seriesName: family[1],
+      seriesNameEn: family[2] || escHtml(record.family),
+      rateText: escHtml(rateText),
+      rates: speeds,
+      rate: speeds.at(-1) || 0,
+      distance: '',
+      interface: ({optolock:'Snap-lock', lc:'LC Duplex', redlink:'RedLink', pof:record.family === 'SMI' ? 'SMI' : ''})[family[0]] || '',
+      status: 'demand',
+      desc: '此料号收录于 Firecomms 原厂目录。选型请核对规格书及实际链路条件。',
+      descEn: 'This part is listed in the Firecomms catalog. Check the datasheet and your link conditions before selecting it.'
+    };
+    product.manufacturerSource = record.source;
+    product.series = family[0];
+    product.manufacturerCategory = family[1];
+    product.manufacturerCategoryEn = family[2] || escHtml(record.family);
+    product.polarity = escHtml(record.polarity);
+    product.orientation = escHtml(record.orientation);
+    product.guide = record.guide;
+    if (record.desc) product.descEn = escHtml(record.desc);
+    if (record.pdf && !datasheetPath(product, id)) product.datasheet = record.pdf;
+    if (!product.statusText || record.status) {
+      product.statusText = manufacturerLifecycle[record.status] || '请向芯聚确认';
+      product.statusTextEn = escHtml(record.status) || 'Check with SIMACITY';
+    }
+    if (record.status === 'Obsolete') {
+      product.status = 'demand';
+      product.desc = '此料号列在 Firecomms 原厂停产目录。请向上海芯聚核对备件或可验证的替代方案。';
+    }
+    if (!existing) PRODUCT_DATA.push(product);
+  });
+
   function findProduct(model) {
     var key = model.toUpperCase();
     return PRODUCT_DATA.find(function (product) { return product.id.toUpperCase() === key; }) ||
@@ -925,7 +990,7 @@
     var key = model.toUpperCase();
     var covered = product.datasheetModels || product.skus || [];
     if (product.id.toUpperCase() !== key && !covered.some(function (part) { return part.toUpperCase() === key; })) return '';
-    return '/' + product.datasheet.replace(/^\//, '');
+    return /^https:\/\//.test(product.datasheet) ? product.datasheet : '/' + product.datasheet.replace(/^\//, '');
   }
 
   function modelPageHref(isZh, model) {
@@ -939,6 +1004,7 @@
   }
 
   function modelCategory(product, isZh) {
+    if (product.manufacturerCategory) return isZh ? product.manufacturerCategory : product.manufacturerCategoryEn;
     if (product.series === 'kit') return isZh ? '评估套件' : 'Evaluation Kit';
     if (/^FT/.test(product.id)) return isZh ? 'RedLink® 光纤发射器' : 'RedLink® Fiber Optic Transmitter';
     if (/^FR/.test(product.id)) return isZh ? 'RedLink® 光纤接收器' : 'RedLink® Fiber Optic Receiver';
@@ -1109,9 +1175,9 @@
           var href = this.getAttribute('href') || '';
           targetLang = /(^|\/)en\//.test(href) || /english/i.test(this.textContent) ? 'en' : 'zh';
         }
-        if (/\/articles(?:\/|$)/.test(window.location.pathname)) {
+        if (/\/(?:articles|news)(?:\/|$)/.test(window.location.pathname)) {
           var alternate = document.querySelector('link[rel="alternate"][hreflang="' + (targetLang === 'en' ? 'en' : 'zh-CN') + '"]');
-          window.location.href = alternate ? alternate.getAttribute('href') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
+          window.location.href = alternate ? alternate.getAttribute('href').replace(/^https:\/\/firecomms-cn\.com(?=\/)/, '') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
           return;
         }
         var parts = window.location.pathname.split('/').filter(Boolean);
@@ -1121,8 +1187,7 @@
         params.set('v', '20261118-bilingual');
         if (filename === 'product-detail.html' || params.has('lang')) params.set('lang', targetLang);
         var search = params.toString();
-        // Articles currently have Chinese content only; language buttons lead to the corresponding home.
-        var hash = /\/articles(?:\/|$)/.test(window.location.pathname) ? '' : window.location.hash;
+        var hash = window.location.hash;
         window.location.href = (targetLang === 'en' ? '/en/' : '/') + filename + (search ? '?' + search : '') + hash;
       });
     });
@@ -1286,7 +1351,7 @@
         // Series filter
         if (selectedSeries.length && selectedSeries.indexOf(p.series) === -1) return false;
         // Rate filter
-        if (selectedRates.length && selectedRates.indexOf(p.rate) === -1) return false;
+        if (selectedRates.length && !selectedRates.some(function (rate) { return (p.rates || [p.rate]).includes(rate); })) return false;
         // Interface filter
         if (selectedIface.length) {
           var match = false;
@@ -1671,6 +1736,8 @@
 
     // Build spec rows
     var specItems = [];
+    if (product.polarity && product.polarity !== 'Transceiver') specItems.push({ label: '极性或类型（原厂）', labelEn: 'Polarity / type (manufacturer)', value: product.polarity });
+    if (product.orientation) specItems.push({ label: '封装方向（原厂）', labelEn: 'Orientation (manufacturer)', value: product.orientation });
     if (product.rateText)   specItems.push({ label: '数据速率', labelEn: 'Data Rate', value: product.rateText });
     if (product.wavelength) specItems.push({ label: '波长', labelEn: 'Wavelength', value: product.wavelength });
     if (product.distance)   specItems.push({ label: '传输距离', labelEn: 'Distance', value: product.distance });
@@ -1706,7 +1773,10 @@
 
     // PDF section
     var pdfSectionHtml = '';
-    if (pdfPath) {
+    if (/^https:\/\//.test(pdfPath)) {
+      pdfSectionHtml = '<div class="pdf-download-bar"><a id="pdf-download-link" class="btn btn-red" href="' + escHtml(pdfPath)
+        + '" target="_blank" rel="noopener">' + (product.guide ? (isZh ? '查看原厂评估板指南（PDF）' : 'Manufacturer Evaluation Board Guide (PDF)') : pdfLabel) + '</a></div>';
+    } else if (pdfPath) {
       pdfSectionHtml = ''
         + '<div class="spec-preview">'
         +   '<iframe id="pdf-preview-frame" src="' + pdfPath + '" width="100%" height="560" frameborder="0" title="' + (isZh ? 'PDF规格书预览' : 'PDF datasheet preview') + '"></iframe>'
@@ -1753,7 +1823,8 @@
       +   (familyReference ? '<p class="detail-spec-conditions">' + (isZh
         ? '此网址使用站内历史索引名。选型和订购请使用原厂系列规格书的完整料号。'
         : 'This URL uses the site’s legacy index name. Use the full part number in the manufacturer’s family datasheet when selecting and ordering.') + '</p>' : '')
-      +   '<div class="detail-desc" id="detail-desc">' + (isZh ? product.desc : product.descEn) + '</div>'
+      +   '<div class="detail-desc" id="detail-desc">' + (isZh ? product.desc : product.descEn)
+      +   (product.manufacturerSource ? ' <a href="' + escHtml(product.manufacturerSource) + '" target="_blank" rel="noopener">' + (isZh ? '原厂目录' : 'Manufacturer Catalog') + '</a>' : '') + '</div>'
       +   orderingHtml
       +   (featuresHtml ? '<div class="detail-features">'
       +     '<h3>' + (isZh ? '产品特点' : 'Key Features') + '</h3>'

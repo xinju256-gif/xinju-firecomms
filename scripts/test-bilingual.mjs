@@ -138,7 +138,12 @@ for (const [id, file] of [['FB01GKAR','fb01gkar.pdf'], ['FB2M5PVR','fb2m5pvr.pdf
  for (const lang of ['','en/']) assert(fs.readFileSync('dist/' + lang + 'products.html','utf8').includes('model=' + id));
 }
 for (const id of ['FB1M2KPR','FB1M2LPR','FB2M5KPR','FB2M5LPR']) {
- assert.equal(catalog.datasheetPath(catalog.findProduct(id), id), '');
+ const manufacturerPdf = catalog.datasheetPath(catalog.findProduct(id), id);
+ if (id.startsWith('FB1M2')) {
+  assert(manufacturerPdf.startsWith('https://www.firecomms.com/'));
+  assert(decodeURIComponent(manufacturerPdf).includes(id));
+  assert.equal(catalog.findProduct(id).statusTextEn, 'Obsolete');
+ } else assert.equal(manufacturerPdf, '');
  const pdf = id.toLowerCase() + '.pdf';
  assert(!fs.existsSync('dist/' + pdf));
  assert(!fs.existsSync('dist/assets/pdf/' + pdf));
@@ -146,3 +151,23 @@ for (const id of ['FB1M2KPR','FB1M2LPR','FB2M5KPR','FB2M5LPR']) {
 assert.equal(catalog.findProduct('FB00AKAR').rateText, 'DC–125 MBd');
 assert.equal(catalog.datasheetPath(catalog.findProduct('FR10MHIR'), 'FR10MHIR'), '');
 console.log('通过：两份规格书归入实际料号，四个错挂路径已移除，旧候选料号不显示不匹配的 PDF。');
+
+const { default: importedCatalog } = await import('../assets/js/firecomms-manufacturer-catalog.js');
+const officialNews = JSON.parse(fs.readFileSync('content/firecomms-news.json','utf8'));
+assert(importedCatalog.length >= 132);
+assert.equal(new Set(importedCatalog.map(record => record.id)).size, importedCatalog.length);
+for (const record of importedCatalog) {
+ const product = catalog.findProduct(record.id);
+ assert.equal(product.id, record.id);
+ assert.equal(product.manufacturerSource, record.source);
+ if (record.pdf) assert(catalog.datasheetPath(product, record.id));
+}
+assert(officialNews.length >= 12);
+for (const lang of ['', 'en/']) {
+ const archive = fs.readFileSync('dist/' + lang + 'news/index.html','utf8');
+ for (const item of officialNews) {
+  assert(archive.includes('/' + lang + 'news/' + item.slug + '/'));
+  assert(fs.readFileSync('dist/' + lang + 'news/' + item.slug + '/index.html','utf8').includes(item.source));
+ }
+}
+console.log('通过：原厂目录各料号独立解析，中英文动态列表、详情及来源链接。');
