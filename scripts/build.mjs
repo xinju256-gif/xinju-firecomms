@@ -62,7 +62,8 @@ function sharedHeader(english,alternate) {
  if(!match) throw new Error('首页页头结构变化，请核对共用页头。');
  return enhanceHeader(`<html lang="${english?'en':'zh-CN'}">`+match[1]).replace(/^<html[^>]*>/,'')
  .replace(/(href|src)="(?!https?:|mailto:|tel:|#|\/)([^" ]+)"/g,(_,attr,url)=>`${attr}="${url.startsWith('../')?'/'+url.slice(3):english&&attr==='href'?'/en/'+url:'/'+url}"`)
- .replace(/<a[^>]*class="lang-btn(?: active)?"[^>]*>/g,tag=>tag.includes('active')?tag:tag.replace(/href="[^"]*"/,`href="${alternate}"`));
+ .replace(/<a[^>]*class="lang-btn(?: active)?"[^>]*>/g,tag=>tag.includes('active')?tag:tag.replace(/href="[^"]*"/,`href="${alternate}"`))
+ .replace(/(<a href=")\/(?:en\/)?index\.html("[^>]*>\s*(?:English|中文)(?:\s+Chinese)?\s*<\/a>)/g, (_, open, close) => open + alternate + close);
 }
 const cert='/assets/pdf/firecomms-simacity-authorization-2026.pdf';
 const catalogModels = [...new Set(catalog.products.flatMap(product => [product.id, ...(product.datasheetModels || []), ...catalog.productSkus(product.id)]))];

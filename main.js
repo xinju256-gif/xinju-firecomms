@@ -1116,7 +1116,8 @@
         }
         var parts = window.location.pathname.split('/').filter(Boolean);
         if (parts[0] === 'en') parts.shift();
-        var filename = parts.length === 1 && supported.indexOf(parts[0]) !== -1 ? parts[0] : 'index.html';
+        var requested = parts.length === 1 && parts[0].indexOf('.') === -1 ? parts[0] + '.html' : parts[0];
+        var filename = parts.length === 1 && supported.indexOf(requested) !== -1 ? requested : 'index.html';
         var params = new URLSearchParams(window.location.search);
         params.set('v', '20261118-bilingual');
         if (filename === 'product-detail.html' || params.has('lang')) params.set('lang', targetLang);

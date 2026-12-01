@@ -42,6 +42,22 @@ for(const script of ['main.js','assets/js/main.js']) {
 console.log('通过：英文文章栏目及文章页语言切换。');
 
 for (const file of ['main.js', 'assets/js/main.js']) {
+ const source = fs.readFileSync(file, 'utf8');
+ const start = source.indexOf('  function initLangSwitch() {');
+ const languageSwitch = source.slice(start, source.indexOf('  /*', start));
+ let click;
+ const button = { getAttribute: () => 'zh', addEventListener: (_, listener) => { click = listener; } };
+ const window = { location: { pathname:'/en/product-detail', search:'?model=FE50MLIR', hash:'' } };
+ vm.runInNewContext(languageSwitch + ';initLangSwitch();', {
+  window, URLSearchParams, document: { querySelectorAll: () => [button] }
+ });
+ click.call(button, { preventDefault() {} });
+ const result = new URL(window.location.href, 'https://firecomms-cn.com');
+ assert.equal(result.pathname, '/product-detail.html');
+ assert.equal(result.searchParams.get('model'), 'FE50MLIR');
+}
+
+for (const file of ['main.js', 'assets/js/main.js']) {
  const source = fs.readFileSync(file,'utf8').replace(/\}\)\(\);\s*$/, 'initContactForm();\n})();');
  const handlers = {};
  const classList = { add() {}, remove() {} };
