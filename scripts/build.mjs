@@ -4,6 +4,9 @@ import crypto from 'node:crypto';
 import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
+import { parseDocument } from 'htmlparser2';
+import { findAll, textContent } from 'domutils';
+import catalog from '../assets/js/main.js';
 
 const root = process.cwd();
 const out = path.join(root, 'dist');
@@ -58,6 +61,76 @@ function sharedHeader(english,alternate) {
  .replace(/<a[^>]*class="lang-btn(?: active)?"[^>]*>/g,tag=>tag.includes('active')?tag:tag.replace(/href="[^"]*"/,`href="${alternate}"`));
 }
 const cert='/assets/pdf/firecomms-simacity-authorization-2026.pdf';
+const catalogModels = [...new Set(catalog.products.flatMap(product => [product.id, ...(product.datasheetModels || []), ...catalog.productSkus(product.id)]))];
+const modelNames = new Map(catalogModels.map(model => [model.toUpperCase(), model]));
+const brandRelationship = english => english
+  ? 'Firecomms is the product brand. Shanghai SIMACITY provides local support with part selection, manufacturer datasheets, sample requests and quotes.'
+  : 'Firecomms（飞尔康）是产品品牌，上海芯聚提供本地选型、原厂规格书、样品申请和询价支持。';
+
+function matchingPdf(model, officialLinks = []) {
+  const officialPdf = officialLinks.find(url => {
+    const filename = new URL(url).pathname.split('/').at(-1).replace(/%20/g, ' ');
+    return filename.toUpperCase().split(/[\s_.]+|-(?=DATA)/).includes(model.toUpperCase());
+  });
+  const product = modelNames.has(model.toUpperCase()) && catalog.findProduct(model);
+  const datasheet = product && catalog.datasheetPath(product, model);
+  return officialPdf || (datasheet && fs.existsSync(path.join(out, datasheet.slice(1))) ? datasheet : '');
+}
+
+function pdfLink(model, english, officialLinks) {
+  const pdf = matchingPdf(model, officialLinks);
+  const label = model + (english ? ' Manufacturer PDF' : ' 原厂 PDF');
+  return pdf ? '<a href="' + escape(pdf) + '">' + escape(label) + '</a>' : '';
+}
+
+function articleInquiry(article, english) {
+  const doc = parseDocument(article.body);
+  const modelPattern = /(?<![A-Z0-9-])(?:F[BRET]-?[0-9][A-Z0-9-]{4,}|FY-[A-Z0-9]+-[A-Z0-9]+|(?:AFBR|HFBR)-[A-Z0-9]+)(?![A-Z0-9-])/gi;
+  const titleModels = article.title.match(modelPattern);
+  const mentioned = titleModels || textContent(doc).match(modelPattern) || [];
+  const models = [...new Set(mentioned.map(model => modelNames.get(model.toUpperCase()) || model.toUpperCase()))];
+  const officialLinks = findAll(node => node.name === 'a', doc.children)
+    .map(node => node.attribs.href || '')
+    .filter(url => /^https:\/\/(?:www\.)?firecomms\.com\/[^?#]+\.pdf(?:[?#].*)?$/i.test(url));
+  const resources = models.flatMap(model => {
+    const detail = modelNames.has(model.toUpperCase())
+      ? '<a href="' + catalog.modelPageHref(!english, model) + '">' + escape(model) + '</a>' : '';
+    const links = [detail, pdfLink(model, english, officialLinks)].filter(Boolean);
+    return links.length ? ['<li>' + links.join(' · ') + '</li>'] : [];
+  });
+  const polarity = /接收极性|接收输出.*极性|接收器.*极性|LC 光链路.*极性|receiv(?:e|er)\b.{0,30}polarity/i.test(article.title);
+  const question = polarity
+    ? (english ? 'Ask SIMACITY about receive polarity' : (models.length === 2 ? '咨询这两个型号的接收极性' : '咨询接收极性'))
+    : (english ? 'Ask SIMACITY about this article' : '咨询本文的选型与验证');
+  const topic = polarity ? (english ? 'Receive polarity: ' : '接收极性：') + article.title : article.title;
+  return {
+    question,
+    href: catalog.contactHref(!english, models, topic),
+    resources: resources.length ? '<ul class="related-models">' + resources.join('') + '</ul>' : ''
+  };
+}
+
+function enhanceSolutions(html, english) {
+  const doc = parseDocument(html, { withEndIndices: true });
+  const hasClass = (node, name) => (node.attribs?.class || '').split(/\s+/).includes(name);
+  const cards = findAll(node => hasClass(node, 'sol-card'), doc.children).reverse();
+  for (const card of cards) {
+    const body = findAll(node => hasClass(node, 'sol-card-body'), card.children)[0];
+    const title = textContent(findAll(node => node.name === 'h3', card.children)[0]);
+    const links = findAll(node => node.name === 'a' && /^product-detail\.html\?model=/.test(node.attribs.href || ''), body.children);
+    const models = [...new Set(links.map(node => new URLSearchParams(node.attribs.href.split('?')[1]).get('model')))];
+    const pdfs = models.map(model => pdfLink(model, english)).filter(Boolean);
+    const topic = (english ? 'Application and link review: ' : '应用选型与链路核对：') + title;
+    const cta = '<div class="application-inquiry" style="margin-top:16px;">'
+      + (pdfs.length ? '<p>' + pdfs.join(' · ') + '</p>' : '')
+      + '<a class="btn btn-outline" href="' + escape(catalog.contactHref(!english, models, topic)) + '">'
+      + (english ? 'Ask SIMACITY about ' + escape(title) : '咨询' + escape(title) + '选型') + '</a></div>';
+    const insertAt = html.lastIndexOf('</div>', body.endIndex);
+    html = html.slice(0, insertAt) + cta + html.slice(insertAt);
+  }
+  return html;
+}
+
 const enArticles=articles.filter(a=>a.enTitle&&a.enBody).map(a=>({...a,title:a.enTitle,description:a.enDescription,body:sanitizeHtml(md.render(a.enBody),{allowedTags:[...sanitizeHtml.defaults.allowedTags,'img','h1','h2'],allowedAttributes:{...sanitizeHtml.defaults.allowedAttributes,img:['src','alt','title'],a:['href','title']},allowedSchemes:['https','http','mailto','tel'],allowProtocolRelative:false}),url:'/en'+a.url}));
 function page(title,description,url,body,structured='',english=false,alternate='/en/articles/') {
  const zh=english?alternate:url,en=english?url:alternate;
@@ -72,18 +145,20 @@ for(const english of [false,true]) {
  const cards=list.map(a=>`<article class="article-title-row" data-search="${escape(a.title+' '+a.description)}"><h2><a href="${a.url}">${escape(a.title)}</a></h2></article>`).join('');
  const count=english?`${list.length} article${list.length===1?'':'s'}`:`共 ${list.length} 篇文章`;
  const empty=english?(list.length?'No matching articles. Please try another keyword.':'Technical articles are being prepared. Contact us for product selection support.'):(list.length?'没有找到匹配的文章，请更换关键词。':'技术文章正在整理中，您也可以直接联系我们获取选型支持。');
- write(prefix.slice(1)+'index.html',page(english?'Technical Articles & Selection Guides':'飞尔康技术文章与选型指南',english?'Firecomms product selection guides, application notes and technical resources.':'Firecomms 飞尔康产品选型、应用案例与技术资料。',prefix,`<section class="article-hero"><div class="wrap"><span class="eyebrow">FIRECOMMS · TECHNICAL RESOURCES</span><h1>${english?'Technical Articles & Selection Guides':'技术文章与选型指南'}</h1><p>${english?'Find technical resources for part selection, link conditions and application validation.':'从型号、链路条件到应用验证，查找所需的技术内容。'}</p></div></section><section class="wrap listing"><label for="article-search">${english?'Search by part number or keyword':'搜索型号或关键词'}</label><input id="article-search" type="search" placeholder="${english?'Enter a part number, application or question':'输入型号、应用或问题'}" autocomplete="off"><p class="count" id="count" aria-live="polite">${count}</p><div class="article-title-list">${cards}</div><p id="empty" class="empty" ${list.length?'hidden':''}>${empty}</p>${english&&articles.length>enArticles.length?'<p><a href="/articles/">Browse additional articles in Chinese →</a></p>':''}</section><script src="/article-search.js?v=20261118-fr50d" defer></script>`,'',english,alternate));
+ write(prefix.slice(1)+'index.html',page(english?'Technical Articles & Selection Guides':'飞尔康技术文章与选型指南',english?'Firecomms product selection guides, application notes and technical resources.':'Firecomms 飞尔康产品选型、应用案例与技术资料。',prefix,`<section class="article-hero"><div class="wrap"><span class="eyebrow">FIRECOMMS · TECHNICAL RESOURCES</span><h1>${english?'Technical Articles & Selection Guides':'技术文章与选型指南'}</h1><p>${brandRelationship(english)}</p></div></section><section class="wrap listing"><label for="article-search">${english?'Search by part number or keyword':'搜索型号或关键词'}</label><input id="article-search" type="search" placeholder="${english?'Enter a part number, application or question':'输入型号、应用或问题'}" autocomplete="off"><p class="count" id="count" aria-live="polite">${count}</p><div class="article-title-list">${cards}</div><p id="empty" class="empty" ${list.length?'hidden':''}>${empty}</p>${english&&articles.length>enArticles.length?'<p><a href="/articles/">Browse additional articles in Chinese →</a></p>':''}</section><script src="/article-search.js?v=20261118-fr50d" defer></script>`,'',english,alternate));
  for(const a of list) {
   const counterpart=english?a.url.replace(/^\/en/,''):enArticles.some(e=>e.url==='/en'+a.url)?'/en'+a.url:'/en/articles/';
   const schema=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,datePublished:a.date,inLanguage:english?'en':'zh-CN',mainEntityOfPage:base+a.url,publisher:{'@type':'Organization',name:english?'Shanghai SIMACITY Technology Co., Ltd.':'上海芯聚电子科技有限公司'},...(a.image?{image:a.image.startsWith('/')?base+a.image:a.image}:{})}).replace(/</g,'\\u003c');
   const mail=`mailto:firecomms@simacity.com.cn?subject=${encodeURIComponent((english?'Technical inquiry: ':'技术咨询：')+a.title)}`;
-  write(`${a.url.slice(1)}index.html`,page(a.title,a.description,a.url,`<div class="wrap detail"><a class="back" href="${prefix}">← ${english?'Back to technical articles':'返回技术文章'}</a><article class="paper"><time datetime="${a.date}">${english?a.date.slice(0,10):escape(a.displayDate)}</time><h1>${escape(a.title)}</h1>${a.description?`<p class="summary">${escape(a.description)}</p>`:''}${a.image?`<img class="article-cover" src="${escape(a.image)}" alt="${escape(a.title)}">`:''}<div class="prose">${a.body}</div></article><aside class="cta"><div><h2>${english?'Need help selecting a part or checking an alternative?':'需要协助选型或核对替代条件？'}</h2><p>${english?'Please include the part number, application conditions and required quantity.':'请提供型号、应用条件及需求数量，便于我们进一步沟通。'}</p></div><a class="button" href="${escape(mail)}">${english?'Email us':'邮件咨询'}</a><a href="tel:+862162271972">${english?'Call us':'电话咨询'}</a></aside></div>`,`<script type="application/ld+json">${schema}</script>`,english,counterpart));
+  const inquiry = articleInquiry(a, english);
+  write(`${a.url.slice(1)}index.html`,page(a.title,a.description,a.url,`<div class="wrap detail"><a class="back" href="${prefix}">← ${english?'Back to technical articles':'返回技术文章'}</a><article class="paper"><time datetime="${a.date}">${english?a.date.slice(0,10):escape(a.displayDate)}</time><h1>${escape(a.title)}</h1><p class="article-service">${brandRelationship(english)}</p>${a.description?`<p class="summary">${escape(a.description)}</p>`:''}${a.image?`<img class="article-cover" src="${escape(a.image)}" alt="${escape(a.title)}">`:''}<div class="prose">${a.body}</div>${inquiry.resources}</article><aside class="cta"><div><p>${english?'Share your link conditions, quantity or sample needs.':'请补充链路工况、数量或样品需求。'}</p></div><a class="button" href="${escape(inquiry.href)}">${escape(inquiry.question)}</a><a href="${escape(mail)}">${english?'Email us':'邮件咨询'}</a><a href="tel:+862162271972">${english?'Call us':'电话咨询'}</a></aside></div>`,`<script type="application/ld+json">${schema}</script>`,english,counterpart));
  }
 }
 // Add an entry at build time, without replacing tracked existing page source.
 for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.readdirSync(path.join(out,'en')).filter(f=>f.endsWith('.html')).map(f=>'en/'+f)]) {
  const file=path.join(out,name);let html=fs.readFileSync(file,'utf8');
  html=enhanceHeader(html);
+ if (name === 'solutions.html' || name === 'en/solutions.html') html=enhanceSolutions(html, name.startsWith('en/'));
  html=html.replace('</head>','<link rel="stylesheet" href="/site-nav-fix.css"></head>');
  fs.writeFileSync(file,html);
 }
@@ -91,6 +166,8 @@ let sitemap=fs.existsSync(path.join(root,'sitemap.xml'))?fs.readFileSync(path.jo
 sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/firecomms-cn\.com\/articles\/[^]*?<\/url>/g,'');
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/articles/</loc></url>${articles.map(a=>`<url><loc>${base}${a.url}</loc><lastmod>${a.date.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/en/articles/</loc></url>${enArticles.map(a=>`<url><loc>${base}${a.url}</loc></url>`).join('')}</urlset>`);
+const modelUrls = [false, true].flatMap(english => catalogModels.map(model => catalog.modelPageHref(!english, model)));
+sitemap=sitemap.replace('</urlset>', modelUrls.map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
 write('sitemap.xml',sitemap);
 // Admin remains reachable; no forced catch-all rewrite is installed.
 let robots=fs.existsSync(path.join(root,'robots.txt'))?fs.readFileSync(path.join(root,'robots.txt'),'utf8'):'User-agent: *\nAllow: /\n';

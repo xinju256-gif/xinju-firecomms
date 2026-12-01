@@ -13,5 +13,8 @@
 .empty{padding:28px 20px;margin-top:12px;line-height:1.8}
 .article-page .card h2{margin:10px 0;font-size:21px}
 .article-page .paper h1{color:#003270}
+.article-service{color:#526477;margin:0 0 20px}
+.related-models{margin:24px 0 0;padding-inline-start:1.3em;list-style:disc}
+.related-models a{color:#166198;text-decoration:underline}
 .article-page footer .wrap{line-height:1.8}
 @media(max-width:560px){.article-hero{padding:26px 0}.article-hero h1{font-size:26px}.listing{min-height:280px}}

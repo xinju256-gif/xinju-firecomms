@@ -19,10 +19,21 @@ try {
  assert(detail.includes('<table>'));assert(!detail.includes('<script>alert'));assert(!detail.includes('href="javascript:'));
  assert(detail.includes('application/ld+json'));assert(detail.includes(`rel="canonical" href="https://firecomms-cn.com${url}`));
  assert(detail.includes('mailto:firecomms@simacity.com.cn?subject='));
+ const inquiryHref = html => html.match(/class="button" href="([^"]+)"/)[1].replaceAll('&amp;', '&');
+ const inquiry = new URL(inquiryHref(detail), 'https://firecomms-cn.com');
+ assert.equal(inquiry.pathname, '/contact.html');
+ assert.equal(inquiry.hash, '#contact-form');
+ assert.equal(inquiry.searchParams.get('model'), 'FB2M5KVR');
+ assert.equal(inquiry.searchParams.get('topic'), 'FB2M5KVR 测试 <script>');
+ assert(detail.includes('href="/product-detail.html?model=FB2M5KVR"'));
+ assert(detail.includes('href="/assets/pdf/fb2m5kvr.pdf"'));
  assert(!fs.existsSync('dist/content'));
  assert(fs.existsSync('dist/admin/config.yml'));assert(fs.existsSync('dist/assets/css/style.css'));
  assert(fs.readFileSync('dist/index.html','utf8').includes('href="/articles/"'));
  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(url));
+ for (const prefix of ['', '/en']) {
+  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(`<loc>https://firecomms-cn.com${prefix}/product-detail.html?model=FB1M2KPR</loc>`));
+ }
  const englishList=fs.readFileSync('dist/en/articles/index.html','utf8');
  assert(englishList.includes('FB2M5KVR selection guide'));
  const englishUrl='/en'+url;
@@ -30,6 +41,9 @@ try {
  assert(englishDetail.includes('<h2>Parameters</h2>'));
  assert(!englishDetail.includes('href="javascript:'));
  assert(englishDetail.includes('Back to technical articles'));
+ const englishInquiry = new URL(inquiryHref(englishDetail), 'https://firecomms-cn.com');
+ assert.equal(englishInquiry.pathname, '/en/contact.html');
+ assert.equal(englishInquiry.searchParams.get('topic'), 'FB2M5KVR selection guide');
  assert(englishDetail.includes('href="https://firecomms-cn.com'+url+'"'));
  assert(detail.includes('href="https://firecomms-cn.com'+englishUrl+'"'));
  assert(!englishDetail.includes('上海市长宁区'));

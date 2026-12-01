@@ -17,39 +17,43 @@
       series: 'optolock',
       seriesName: 'OptoLock® 光纤收发器',
       seriesNameEn: 'OptoLock® Fiber Optic Transceivers',
-      rate: 125,
-      rateText: '125 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'Snap-lock',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
-      datasheet: 'assets/pdf/fb1m2kpr.pdf',
-      desc: 'FB1M2KPR 是 Firecomms OptoLock® 系列入门级收发器，采用革命性的 Snap-lock 推拉式接口设计，光纤即插即用，无需专业工具。650nm 可见红光波长，便于安装检测。专为中国工业自动化环境设计，宽温工作范围确保恶劣条件下稳定运行。',
-      descEn: 'The FB1M2KPR is Firecomms entry-level OptoLock® transceiver featuring a revolutionary snap-lock push-pull interface for tool-free, plug-and-play fiber connections. 650nm visible red light wavelength enables easy installation inspection. Designed for Chinese industrial automation environments with wide temperature range.',
-      features: [
-        '125 Mbps 全双工数据传输',
-        'Snap-lock 即插即用接口，无需工具安装',
-        '650nm 可见红光，便于安装检测',
-        '传输距离最远 50m（1mm POF 光纤）',
-        '工作温度 -40~85°C，适用恶劣工业环境',
-        '低功耗设计，发热少，寿命长',
-        '兼容标准 LC 接口设备'
-      ],
-      featuresEn: [
-        '125 Mbps full-duplex data transmission',
-        'Snap-lock plug-and-play interface, no tools required',
-        '650nm visible red light for easy installation inspection',
-        'Up to 50m transmission distance (1mm POF fiber)',
-        'Operating temperature -40~85°C for harsh environments',
-        'Low power design, minimal heat, long lifespan',
-        'Compatible with standard LC interface devices'
-      ],
-      applications: ['工业自动化控制总线', '楼宇自动化照明系统', '医疗设备数据传输', '轨道交通信号系统'],
-      applicationsEn: ['Industrial automation control bus', 'Building automation lighting', 'Medical device data transfer', 'Railway signal systems']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请核对料号",
+      statusTextEn: "Verify part number",
+      desc: "请向上海芯聚核对 FB1M2KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      descEn: "Confirm the full ordering number for FB1M2KPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
+    },
+    {
+      id: "FB01GKAR",
+      series: "optolock",
+      seriesName: "OptoLock® 光纤收发器",
+      seriesNameEn: "OptoLock® Fiber Optic Transceivers",
+      rate: 1000,
+      rateText: "1 Gbps / 100 Mbps",
+      distance: "40 m (1 Gbps) / 100 m (100 Mbps)",
+      wavelength: "650 nm",
+      interface: "Snap-lock",
+      temp: "-20~60°C",
+      fiber: "2.2 mm jacketed SI POF",
+      status: "demand",
+      statusText: "请询价",
+      statusTextEn: "Ask for availability",
+      datasheet: "assets/pdf/fb01gkar.pdf",
+      desc: "FB01GKAR 是 Firecomms 的 OptoLock® 光纤收发器，与 KDPOF KD1053 PHY IC 配合用于 POF 点对点以太网。原厂表 2 分别列出 1 Gbps 和 100 Mbps 下的参考距离，实际距离取决于安装条件。",
+      descEn: "The Firecomms FB01GKAR OptoLock® transceiver works with the KDPOF KD1053 PHY IC for point-to-point Ethernet over POF. Table 2 lists separate reference distances for 1 Gbps and 100 Mbps. Actual reach depends on installation conditions.",
+      features: ["免插头 OptoLock® 连接", "配合 KD1053 使用"],
+      featuresEn: ["Plugless OptoLock® termination", "Works with the KD1053 PHY IC"],
     },
     {
       id: 'FB2M5KVR',
@@ -95,78 +99,45 @@
       series: 'optolock',
       seriesName: 'OptoLock® 光纤收发器',
       seriesNameEn: 'OptoLock® Fiber Optic Transceivers',
-      rate: 250,
-      rateText: '250 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'Snap-lock',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
-      datasheet: 'assets/pdf/fb2m5kpr.pdf',
-      desc: 'FB2M5KPR 是 OptoLock® 系列的标准化 250 Mbps 型号，专为工业网络设计，兼容 Profinet 和 EtherNet/IP 等主流工业以太网协议。Snap-lock 接口使光纤安装如同 USB 一样简单。',
-      descEn: 'The FB2M5KPR is the standard 250 Mbps OptoLock® model designed for industrial networks, compatible with Profinet and EtherNet/IP protocols. Snap-lock interface makes fiber installation as simple as USB.',
-      features: [
-        '250 Mbps 工业以太网标准速率',
-        '兼容 Profinet / EtherNet/IP',
-        'Snap-lock 即插即拔，安装便捷',
-        '650nm 红光，波长可视化',
-        '50m POF 传输距离',
-        '-40~85°C 宽温工作',
-        '低功耗 150mW'
-      ],
-      featuresEn: [
-        '250 Mbps industrial Ethernet standard rate',
-        'Compatible with Profinet / EtherNet/IP',
-        'Snap-lock plug-and-pull for easy installation',
-        '650nm red light wavelength for visualization',
-        '50m POF transmission distance',
-        '-40~85°C wide temperature operation',
-        'Low power consumption 150mW'
-      ],
-      applications: ['工业以太网骨干网', 'PLC 通讯网络', '工厂自动化系统', '过程控制网络'],
-      applicationsEn: ['Industrial Ethernet backbone', 'PLC communication networks', 'Factory automation systems', 'Process control networks']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请核对料号",
+      statusTextEn: "Verify part number",
+      desc: "请向上海芯聚核对 FB2M5KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      descEn: "Confirm the full ordering number for FB2M5KPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FB00AKAR',
       series: 'optolock',
       seriesName: 'OptoLock® 光纤收发器',
       seriesNameEn: 'OptoLock® Fiber Optic Transceivers',
-      rate: 1000,
-      rateText: '1 Gbps',
       wavelength: '650 nm',
-      distance: '50 m',
       interface: 'Snap-lock',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'demand',
       statusText: '◐ 按需求',
       statusTextEn: '◐ On Demand',
       datasheet: 'assets/pdf/fb00akar.pdf',
-      desc: 'FB00AKAR 是 Firecomms 首款 1 Gbps OptoLock® 光纤收发器，专为高速工业网络和多媒体应用设计。即插即用特性与标准 1mm POF 光纤兼容，是千兆位工业自动化网络的理想选择。',
-      descEn: 'The FB00AKAR is Firecomms first 1 Gbps OptoLock® fiber optic transceiver, designed for high-speed industrial networks and multimedia applications. Plug-and-play compatibility with standard 1mm POF fiber makes it ideal for gigabit industrial automation networks.',
-      features: [
-        '1 Gbps 全双工高速传输',
-        'Snap-lock 即插即用接口',
-        '650nm 可见红光辅助安装',
-        '兼容 1mm POF 及 2.2mm 塑料光纤',
-        '传输距离 50m',
-        '-40~85°C 超宽温度范围',
-        '支持 TSN 时间敏感网络'
-      ],
-      featuresEn: [
-        '1 Gbps full-duplex high-speed transmission',
-        'Snap-lock plug-and-play interface',
-        '650nm visible red light for installation assistance',
-        'Compatible with 1mm POF and 2.2mm plastic optical fiber',
-        '50m transmission distance',
-        '-40~85°C ultra-wide temperature range',
-        'Supports TSN (Time Sensitive Networking)'
-      ],
-      applications: ['千兆工业以太网', '工业机器视觉系统', '高速视频传输', 'TSN 时间敏感网络'],
-      applicationsEn: ['Gigabit industrial Ethernet', 'Industrial machine vision systems', 'High-speed video transmission', 'TSN (Time Sensitive Networking)']
+      rate: 125,
+      rateText: "DC–125 MBd",
+      distance: "",
+      fiber: "1 mm POF / 2.2 mm jacket",
+      temp: "",
+      desc: "FB00AKAR 是 OptoLock® 模拟光收发器，原厂表 2 的信号速率为 DC 至 125 MBd。发射端使用 650 nm RCLED，接收端是独立的低电容光电二极管。",
+      descEn: "FB00AKAR is an analog OptoLock® transceiver. Table 2 lists DC to 125 MBd. It combines a 650 nm RCLED transmitter with a separate low-capacitance photodiode receiver.",
+      features: ["模拟可见光检测", "光电二极管接收信号带宽 DC 至 125 MHz"],
+      featuresEn: ["Analog visible-light sensing", "Photodiode receiver bandwidth from DC to 125 MHz"],
+      applications: ["可见红光传感", "光遮断和远程传感"],
+      applicationsEn: ["Visible red-light sensing", "Interrupter and remote sensing"],
     },
 
     // ---- LC Fiber Transceivers (3 models) ----
@@ -175,39 +146,22 @@
       series: 'lc',
       seriesName: 'LC 光纤收发器',
       seriesNameEn: 'LC Fiber Optic Transceivers',
-      rate: 125,
-      rateText: '125 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'LC Duplex',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
-      datasheet: 'assets/pdf/fb1m2lpr.pdf',
-      desc: 'FB1M2LPR 是 Firecomms LC 系列入门级收发器，采用标准 LC Duplex 接口，与现有光纤基础设施完全兼容。125 Mbps 速率满足大多数工业控制网络需求，是传统电口到光纤过渡的经济解决方案。',
-      descEn: 'The FB1M2LPR is the entry-level Firecomms LC series transceiver with standard LC Duplex interface, fully compatible with existing fiber infrastructure. 125 Mbps rate meets most industrial control network requirements as a cost-effective copper-to-fiber transition solution.',
-      features: [
-        '125 Mbps LC Duplex 标准接口',
-        '兼容标准 LC 光纤跳线',
-        '650nm 红光可视化诊断',
-        '传输距离 50m（POF）',
-        '-40~85°C 宽温等级',
-        '低功耗设计',
-        '即插即用，无需配置'
-      ],
-      featuresEn: [
-        '125 Mbps LC Duplex standard interface',
-        'Compatible with standard LC fiber patch cables',
-        '650nm red light for visual diagnostics',
-        '50m transmission distance (POF)',
-        '-40~85°C wide temperature grade',
-        'Low power design',
-        'Plug-and-play, no configuration required'
-      ],
-      applications: ['工业串行通讯升级', 'PLC 与 HMI 互联', '工厂旧网光纤化改造', '传感器网络延伸'],
-      applicationsEn: ['Industrial serial communication upgrade', 'PLC and HMI interconnection', 'Factory legacy network fiber conversion', 'Sensor network extension']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请核对料号",
+      statusTextEn: "Verify part number",
+      desc: "请向上海芯聚核对 FB1M2LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      descEn: "Confirm the full ordering number for FB1M2LPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FB2M5LVR',
@@ -253,317 +207,223 @@
       series: 'lc',
       seriesName: 'LC 光纤收发器',
       seriesNameEn: 'LC Fiber Optic Transceivers',
-      rate: 250,
-      rateText: '250 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'LC Duplex',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
-      datasheet: 'assets/pdf/fb2m5lpr.pdf',
-      desc: 'FB2M5LPR 是 LC 系列标准化 250 Mbps 产品，标准 LC Duplex 接口与所有标准 LC 光纤跳线完全兼容，专为工业 Profinet 和 EtherNet/IP 网络设计，是工业光纤以太网的可靠解决方案。',
-      descEn: 'The FB2M5LPR is the LC series standardized 250 Mbps product with standard LC Duplex interface fully compatible with all standard LC fiber patch cables, designed specifically for industrial Profinet and EtherNet/IP networks as a reliable industrial fiber Ethernet solution.',
-      features: [
-        '250 Mbps 标准工业速率',
-        'LC Duplex 完全兼容标准接口',
-        '650nm 可见红光',
-        '50m POF 光纤传输',
-        '-40~85°C 工业宽温',
-        '符合 IEC 61076-3-117 接口标准',
-        '支持 Profinet / EtherNet/IP'
-      ],
-      featuresEn: [
-        '250 Mbps standard industrial rate',
-        'LC Duplex fully compatible with standard interfaces',
-        '650nm visible red light',
-        '50m POF fiber transmission',
-        '-40~85°C industrial wide temperature',
-        'Compliant with IEC 61076-3-117 interface standard',
-        'Supports Profinet / EtherNet/IP'
-      ],
-      applications: ['Profinet 工业以太网', '工厂骨干网络', '自动化立体仓库', '大型机械设备网络'],
-      applicationsEn: ['Profinet industrial Ethernet', 'Factory backbone networks', 'Automated storage and retrieval systems', 'Large-scale machinery networks']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请核对料号",
+      statusTextEn: "Verify part number",
+      desc: "请向上海芯聚核对 FB2M5LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      descEn: "Confirm the full ordering number for FB2M5LPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
 
     // ---- RedLink® Series (7 models) ----
     {
+      id: "FB2M5PVR",
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 250,
+      rateText: "10/100/250 Mbps",
+      distance: "50 m (250 Mbps) / 80 m (100 Mbps)",
+      wavelength: "650 nm",
+      interface: "Duplex RedLink / LVDS, LVPECL, CML",
+      temp: "-40~85°C",
+      fiber: "0.5 NA SI POF",
+      status: "demand",
+      statusText: "请询价",
+      statusTextEn: "Ask for availability",
+      datasheet: "assets/pdf/fb2m5pvr.pdf",
+      desc: "FB2M5PVR 是 Firecomms 双工 RedLink® POF 光收发器，接收端提供 Signal Detect。原厂按速率给出不同链路距离。",
+      descEn: "The Firecomms FB2M5PVR is a duplex RedLink® POF transceiver with a receiver Signal Detect output. The manufacturer lists different link distances by rate.",
+      features: ["双工 RedLink® 光口", "接收端 Signal Detect", "支持 LVDS、LVPECL 和 CML"],
+      featuresEn: ["Duplex RedLink® optical port", "Receiver Signal Detect", "LVDS, LVPECL and CML interfaces"],
+    },
+    {
       id: 'FT-01MH',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 1,
-      rateText: '1 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'RMS',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/ft-01mh.pdf',
-      desc: 'FT-01MH 是 Firecomms RedLink® 系列入门级收发器模块，1 Mbps 速率专为工业串行通讯和旧系统升级设计。RMS 接口兼容标准工业连接器，是工厂自动化改造的经济高效解决方案。',
-      descEn: 'The FT-01MH is the Firecomms RedLink® series entry-level transceiver module, 1 Mbps rate designed specifically for industrial serial communication and legacy system upgrades. RMS interface compatible with standard industrial connectors makes it a cost-effective solution for factory automation retrofitting.',
-      features: [
-        '1 Mbps 数据传输速率',
-        'RMS 标准工业接口',
-        '650nm 红色 LED 光源',
-        '50m POF 传输距离',
-        '-40~85°C 宽温工作',
-        '低功耗设计适合电池供电应用',
-        '即插即用无需软件配置'
-      ],
-      featuresEn: [
-        '1 Mbps data transmission rate',
-        'RMS standard industrial interface',
-        '650nm red LED light source',
-        '50m POF transmission distance',
-        '-40~85°C wide temperature operation',
-        'Low power design suitable for battery-powered applications',
-        'Plug-and-play with no software configuration required'
-      ],
-      applications: ['工业 RS-232/RS-485 升级', 'PLC 串行通讯', '工厂设备联网改造', '传感器到控制器通讯'],
-      applicationsEn: ['Industrial RS-232/RS-485 upgrade', 'PLC serial communication', 'Factory equipment networking retrofit', 'Sensor-to-controller communication']
+      datasheetModels: ['FT01MxNR', 'FT01MHNR', 'FT01MVNR', 'FT01MWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 1,
+      rateText: "DC–1 MBd",
+      distance: "50 m (typical) / 30 m (worst case)",
+      interface: "TTL / RedLink",
+      fiber: "1 mm SI POF",
+      temp: "-40~85°C",
+      wavelength: "650 nm",
+      supply: "",
+      desc: "FT01MxNR 是 Firecomms RedLink® 650 nm 光发射器系列。",
+      descEn: "FT01MxNR is a Firecomms RedLink® 650 nm fiber optic transmitter family.",
+      features: ["非反相发射器", "水平、垂直或 30° 倾斜封装"],
+      featuresEn: ["Non-inverting transmitter", "Horizontal, vertical or 30° tilted packages"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR01MH',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 1,
-      rateText: '1 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'RMS',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr01mh.pdf',
+      datasheetModels: ['FR01DxDR', 'FR01DHDR', 'FR01DVDR', 'FR01DWDR'],
       datasheetNote: { zh: '此规格书适用于 FR01DxDR / FR01MH 同系列接收器（详见联系工程师）', en: 'Datasheet covers FR01DxDR / FR01MH series receivers (contact engineer for details)' },
-      desc: 'FR01MH 是 RedLink® 系列 1 Mbps 接收器模块，与 FT 系列发射器配套使用，组成完整的光纤链路。RMS 接口标准化设计，便于在现有工业系统中快速替换和部署。',
-      descEn: 'The FR01MH is the RedLink® series 1 Mbps receiver module, used with FT series transmitters to form complete fiber optic links. Standardized RMS interface design facilitates rapid replacement and deployment in existing industrial systems.',
-      features: [
-        '1 Mbps 接收速率',
-        'RMS 标准工业接口',
-        '650nm 红色 LED 接收',
-        '50m POF 传输距离',
-        '-40~85°C 宽温',
-        '宽动态范围输入',
-        '无电磁干扰，信号完整'
-      ],
-      featuresEn: [
-        '1 Mbps receive rate',
-        'RMS standard industrial interface',
-        '650nm red LED reception',
-        '50m POF transmission distance',
-        '-40~85°C wide temperature',
-        'Wide dynamic range input',
-        'No EMI, complete signal integrity'
-      ],
-      applications: ['工业串行光纤链路', 'PLC 通讯延长', '设备间光纤隔离', '长距离传感器网络'],
-      applicationsEn: ['Industrial serial fiber links', 'PLC communication extension', 'Galvanic isolation between equipment', 'Long-distance sensor networks']
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 1,
+      rateText: "DC–1 MBd",
+      distance: "50 m (typical) / 30 m (worst case)",
+      interface: "TTL / RedLink",
+      fiber: "1 mm SI POF",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "5 V",
+      desc: "FR01DxDR 系列是反相 RedLink® 接收器，可选水平、垂直和倾斜封装。",
+      descEn: "The FR01DxDR family is an inverting RedLink® receiver available in horizontal, vertical and tilted packages.",
+      features: ["5 V TTL/CMOS 兼容", "速率取决于串联电阻和负载电容"],
+      featuresEn: ["5 V TTL/CMOS compatible", "Rate depends on series resistance and load capacitance"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR05MH',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 5,
-      rateText: '5 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'RMS',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr05mh.pdf',
+      datasheetModels: [],
       datasheetNote: { zh: '此规格书适用于 FR05DxDR / FR05MH 同系列接收器（详见联系工程师）', en: 'Datasheet covers FR05DxDR / FR05MH series receivers (contact engineer for details)' },
-      desc: 'FR05MH 是 RedLink® 系列 5 Mbps 接收器，提供比 1 Mbps 型号更高的带宽，适合需要快速数据交换的工业应用。RMS 接口兼容标准工业连接器，方便系统集成。',
-      descEn: 'The FR05MH is the RedLink® series 5 Mbps receiver, providing higher bandwidth than the 1 Mbps model, suitable for industrial applications requiring fast data exchange. RMS interface compatible with standard industrial connectors for easy system integration.',
-      features: [
-        '5 Mbps 高速接收',
-        'RMS 接口标准兼容',
-        '650nm 红色 LED 接收灵敏度优化',
-        '50m POF 传输',
-        '-40~85°C 工业宽温',
-        '快速响应时间',
-        'EMI 免疫，传输可靠'
-      ],
-      featuresEn: [
-        '5 Mbps high-speed reception',
-        'RMS interface standard compatible',
-        '650nm red LED optimized reception sensitivity',
-        '50m POF transmission',
-        '-40~85°C industrial wide temperature',
-        'Fast response time',
-        'EMI immune, reliable transmission'
-      ],
-      applications: ['高速工业串行链路', 'CNC 数控系统通讯', '运动控制系统', '工业网络光纤延伸'],
-      applicationsEn: ['High-speed industrial serial links', 'CNC machine tool communication', 'Motion control systems', 'Industrial network fiber extension']
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 5,
+      rateText: "DC–5 MBd",
+      distance: "50 m (typical) / 30 m (worst case)",
+      interface: "RedLink",
+      fiber: "1 mm SI POF",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "",
+      desc: "参考 FR05DxDR 系列接收器。具体订购型号见原厂表 1。",
+      descEn: "See the FR05DxDR receiver family. Refer to Table 1 for orderable part numbers.",
+      features: ["步进型 POF 链路规格见原厂表 2"],
+      featuresEn: ["See Table 2 for step-index POF link conditions"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR10MH',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 10,
-      rateText: '10 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'RMS',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr10mh.pdf',
-      desc: 'FR10MH 是 RedLink® 系列 10 Mbps 高速接收器，专为高速工业应用设计，传输速率满足大多数 PLC 和运动控制器的高速串行通讯需求。',
-      descEn: 'The FR10MH is the RedLink® series 10 Mbps high-speed receiver, designed for high-speed industrial applications with transmission rate meeting the high-speed serial communication needs of most PLCs and motion controllers.',
-      features: [
-        '10 Mbps 高速数据传输',
-        'RMS 标准接口',
-        '650nm 红色 LED 优化',
-        '50m POF 传输',
-        '-40~85°C 宽温工作',
-        '低延迟通讯',
-        '无电磁干扰，抗噪声'
-      ],
-      featuresEn: [
-        '10 Mbps high-speed data transmission',
-        'RMS standard interface',
-        '650nm red LED optimization',
-        '50m POF transmission',
-        '-40~85°C wide temperature operation',
-        'Low latency communication',
-        'EMI immune, noise resistant'
-      ],
-      applications: ['高速 PLC 通讯', '运动控制器数据传输', '工业机器人控制网络', '高速数据采集系统'],
-      applicationsEn: ['High-speed PLC communication', 'Motion controller data transmission', 'Industrial robot control networks', 'High-speed data acquisition systems']
+      datasheetModels: ['FR10DxxR', 'FR10DHIR', 'FR10DHNR', 'FR10DVIR', 'FR10DVNR', 'FR10DWIR', 'FR10DWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 10,
+      rateText: "DC–10 MBd",
+      distance: "50 m (SI POF) / 300 m (200 µm PCS)",
+      interface: "TTL / RedLink",
+      fiber: "SI POF / 200 µm PCS",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "3.3 V / 5 V",
+      desc: "参考 FR10DxxR 系列，须按完整料号核对输出极性与封装。",
+      descEn: "See the FR10DxxR family. Verify the output polarity and package for the full part number.",
+      features: ["推挽 TTL 兼容 CMOS 输出", "有反相和非反相选项"],
+      featuresEn: ["Push-pull TTL-compatible CMOS output", "Inverting and non-inverting options"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR50MH',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 50,
-      rateText: '50 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'RMS',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr50mh.pdf',
+      datasheetModels: [],
       datasheetNote: { zh: '此规格书适用于 FR50MxxR / FR50MH 同系列接收器（详见联系工程师）', en: 'Datasheet covers FR50MxxR / FR50MH series receivers (contact engineer for details)' },
-      desc: 'FR50MH 是 RedLink® 系列旗舰级高速接收器，50 Mbps 传输速率满足最苛刻的工业高速数据链路需求，支持视频和高速传感器数据的光纤传输。',
-      descEn: 'The FR50MH is the flagship high-speed receiver in the RedLink® series, 50 Mbps transmission rate meeting the most demanding industrial high-speed data link requirements, supporting fiber optic transmission of video and high-speed sensor data.',
-      features: [
-        '50 Mbps 超高速传输',
-        'RMS 接口兼容',
-        '650nm 高灵敏度接收器',
-        '50m POF 全速传输',
-        '-40~85°C 超宽温度',
-        '支持高速视频信号',
-        '极低误码率'
-      ],
-      featuresEn: [
-        '50 Mbps ultra high-speed transmission',
-        'RMS interface compatible',
-        '650nm high-sensitivity receiver',
-        '50m POF full-speed transmission',
-        '-40~85°C ultra-wide temperature',
-        'Supports high-speed video signals',
-        'Extremely low BER (Bit Error Rate)'
-      ],
-      applications: ['工业机器视觉', '高速数据采集与传输', '医疗影像设备', '实时视频监控光纤化'],
-      applicationsEn: ['Industrial machine vision', 'High-speed data acquisition and transmission', 'Medical imaging equipment', 'Real-time video monitoring fiber conversion']
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 50,
+      rateText: "DC–50 MBd",
+      distance: "50 m (SI POF) / 300 m (200 µm PCS)",
+      interface: "TTL / RedLink",
+      fiber: "SI POF / 200 µm PCS",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "3.3 V / 5 V",
+      desc: "参考 FR50MxxR 系列，须按完整料号核对输出极性与封装。",
+      descEn: "See the FR50MxxR family. Verify the output polarity and package for the full part number.",
+      features: ["推挽 TTL 兼容 CMOS 输出", "有反相和非反相选项"],
+      featuresEn: ["Push-pull TTL-compatible CMOS output", "Inverting and non-inverting options"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR05DxDR',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 5,
-      rateText: '5 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'DIL',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr05dxdr.pdf',
-      desc: 'FR05DxDR 是 RedLink® 系列 DIL 接口 5 Mbps 接收器，DIL 接口封装更适合 PCB 板级集成，是设备制造商进行光纤通讯模块设计的理想选择。',
-      descEn: 'The FR05DxDR is the RedLink® series DIL interface 5 Mbps receiver, DIL interface packaging more suitable for PCB board-level integration, ideal for equipment manufacturers designing fiber optic communication modules.',
-      features: [
-        '5 Mbps DIL 接口型号',
-        'PCB 板级封装兼容',
-        '650nm 红色 LED 接收',
-        '50m POF 传输',
-        '-40~85°C 宽温',
-        '紧凑型 DIL 封装',
-        '高速光学性能'
-      ],
-      featuresEn: [
-        '5 Mbps DIL interface model',
-        'PCB board-level package compatible',
-        '650nm red LED reception',
-        '50m POF transmission',
-        '-40~85°C wide temperature',
-        'Compact DIL package',
-        'High-speed optical performance'
-      ],
-      applications: ['设备制造商 PCB 集成', '定制化光纤通讯模块', '工业嵌入式系统', '通讯设备内部光纤互联'],
-      applicationsEn: ['Equipment manufacturer PCB integration', 'Customized fiber optic communication modules', 'Industrial embedded systems', 'Communication equipment internal fiber interconnection']
+      datasheetModels: ['FR05DHDR', 'FR05DVDR', 'FR05DWDR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 5,
+      rateText: "DC–5 MBd",
+      distance: "50 m (typical) / 30 m (worst case)",
+      interface: "RedLink",
+      fiber: "1 mm SI POF",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "",
+      desc: "FR05DxDR 是 RedLink® 接收器系列，适用于原厂规格书所列的开关应用。",
+      descEn: "FR05DxDR is a family of RedLink® receivers for the switching applications listed in the datasheet.",
+      features: ["水平、垂直、倾斜封装", "速率受串联电阻和负载电容影响"],
+      featuresEn: ["Horizontal, vertical and tilted packages", "Rate depends on series resistance and load capacitance"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FR50MxxR',
-      series: 'redlink',
-      seriesName: 'RedLink® 收发器',
-      seriesNameEn: 'RedLink® Transceivers',
-      rate: 50,
-      rateText: '50 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'DIL',
-      temp: '-40~85°C',
-      fiber: '1mm POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fr50mxxr.pdf',
-      desc: 'FR50MxxR 是 RedLink® 系列 DIL 接口 50 Mbps 高速接收器，PCB 板级封装支持高速视频信号和高速传感器数据的光纤传输，是设备制造商高端嵌入式应用的理想选择。',
-      descEn: 'The FR50MxxR is the RedLink® series DIL interface 50 Mbps high-speed receiver, PCB board-level packaging supports high-speed video signal and high-speed sensor data fiber transmission, ideal for equipment manufacturers high-end embedded applications.',
-      features: [
-        '50 Mbps DIL 高速型号',
-        'PCB 贴片封装兼容',
-        '650nm 高速光学接收',
-        '50m POF 超高速传输',
-        '-40~85°C 宽温设计',
-        '支持高清视频光纤传输',
-        '极低误码率设计'
-      ],
-      featuresEn: [
-        '50 Mbps DIL high-speed model',
-        'PCB surface-mount package compatible',
-        '650nm high-speed optical reception',
-        '50m POF ultra-high-speed transmission',
-        '-40~85°C wide temperature design',
-        'Supports HD video fiber transmission',
-        'Extremely low BER design'
-      ],
-      applications: ['高端嵌入式视觉系统', '医疗设备高速光纤接口', '航空航天通讯模块', '专业视频制作设备'],
-      applicationsEn: ['High-end embedded vision systems', 'Medical equipment high-speed fiber interfaces', 'Aerospace communication modules', 'Professional video production equipment']
+      datasheetModels: ['FR50MHIR', 'FR50MHNR', 'FR50MVIR', 'FR50MVNR', 'FR50MWIR', 'FR50MWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 50,
+      rateText: "DC–50 MBd",
+      distance: "50 m (SI POF) / 300 m (200 µm PCS)",
+      interface: "TTL / RedLink",
+      fiber: "SI POF / 200 µm PCS",
+      temp: "-40~85°C",
+      wavelength: "",
+      supply: "3.3 V / 5 V",
+      desc: "FR50MxxR 是 RedLink® 光接收器系列，提供三种封装方向和反相、非反相选项。",
+      descEn: "FR50MxxR is a RedLink® fiber optic receiver family with three package orientations and inverting or non-inverting options.",
+      features: ["推挽 TTL 兼容 CMOS 输出"],
+      featuresEn: ["Push-pull TTL-compatible CMOS output"],
+      applications: [],
+      applicationsEn: [],
     },
 
     {
@@ -672,237 +532,197 @@
     // ---- SMI / Media Converters (6 models) ----
     {
       id: 'FT-05MHI',
-      series: 'pof',
-      seriesName: 'SMI 媒体转换器',
-      seriesNameEn: 'SMI Media Converters',
-      rate: 5,
-      rateText: '5 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'MII / RMII',
-      temp: '-40~85°C',
-      fiber: 'POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/ft-05mhi.pdf',
-      desc: 'FT-05MHI 是 Firecomms SMI 媒体转换器系列的 5 Mbps 型号，专为将以太网 MAC 层直接连接至 POF 光纤而设计，支持 MII 和 RMII 双接口模式，是工业网络即插即用光纤延伸的理想方案。',
-      descEn: 'The FT-05MHI is the 5 Mbps model of the Firecomms SMI media converter series, designed specifically for direct connection of Ethernet MAC layer to POF fiber, supporting both MII and RMII dual interface modes, ideal for industrial network plug-and-play fiber extension.',
-      features: [
-        '5 Mbps SMI 媒体转换',
-        'MII / RMII 双接口支持',
-        '即插即用无需配置',
-        'POF 塑料光纤 50m 延伸',
-        '-40~85°C 宽温等级',
-        '支持快速以太网 MAC 直连',
-        '低功耗单芯片方案'
-      ],
-      featuresEn: [
-        '5 Mbps SMI media conversion',
-        'MII / RMII dual interface support',
-        'Plug-and-play, no configuration',
-        'POF plastic fiber 50m extension',
-        '-40~85°C wide temperature grade',
-        'Supports Fast Ethernet MAC direct connection',
-        'Low power single-chip solution'
-      ],
-      applications: ['以太网 MAC 层光纤延伸', '工业网络 POF 布线', '智能楼宇网络', '电机驱动控制器光纤通讯'],
-      applicationsEn: ['Ethernet MAC layer fiber extension', 'Industrial network POF wiring', 'Smart building networks', 'Motor drive controller fiber communication']
+      datasheetModels: ['FT05MxNR', 'FT05MHNR', 'FT05MVNR', 'FT05MWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 5,
+      rateText: "DC–5 MBd",
+      distance: "50 m (typical) / 30 m (worst case)",
+      interface: "TTL / RedLink",
+      fiber: "1 mm SI POF",
+      temp: "-40~85°C",
+      wavelength: "650 nm",
+      supply: "",
+      desc: "FT05MxNR 是 Firecomms RedLink® 650 nm 光发射器系列。",
+      descEn: "FT05MxNR is a Firecomms RedLink® 650 nm fiber optic transmitter family.",
+      features: ["非反相发射器", "水平、垂直或 30° 倾斜封装"],
+      featuresEn: ["Non-inverting transmitter", "Horizontal, vertical or 30° tilted packages"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FT-10MHI',
-      series: 'pof',
-      seriesName: 'SMI 媒体转换器',
-      seriesNameEn: 'SMI Media Converters',
-      rate: 10,
-      rateText: '10 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'MII / RMII',
-      temp: '-40~85°C',
-      fiber: 'POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/ft-10mhi.pdf',
-      desc: 'FT-10MHI 是 SMI 系列 10 Mbps 型号，提供更高带宽支持工业以太网 PHY 芯片直连，是工厂自动化网络中高速以太网设备光纤延伸的高性价比方案。',
-      descEn: 'The FT-10MHI is the 10 Mbps model of the SMI series, providing higher bandwidth for direct connection of industrial Ethernet PHY chips, a cost-effective solution for high-speed Ethernet device fiber extension in factory automation networks.',
-      features: [
-        '10 Mbps 高速 SMI 转换',
-        'MII / RMII 接口自动选择',
-        '以太网 PHY 直连兼容',
-        'POF 50m 传输延伸',
-        '-40~85°C 工业宽温',
-        '单芯片低功耗方案',
-        '无软件配置即插即用'
-      ],
-      featuresEn: [
-        '10 Mbps high-speed SMI conversion',
-        'MII / RMII interface auto-selection',
-        'Ethernet PHY direct connection compatible',
-        'POF 50m transmission extension',
-        '-40~85°C industrial wide temperature',
-        'Single-chip low-power solution',
-        'No software configuration, plug-and-play'
-      ],
-      applications: ['工业以太网 PHY 光纤延伸', '高速工厂网络', 'PLC 与变频器光纤通讯', '自动化设备网络集成'],
-      applicationsEn: ['Industrial Ethernet PHY fiber extension', 'High-speed factory networks', 'PLC and inverter fiber communication', 'Automated equipment network integration']
+      datasheetModels: ['FT10MxNR', 'FT10MHNR', 'FT10MVNR', 'FT10MWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 10,
+      rateText: "DC–10 MBd",
+      distance: "50 m (SI POF) / 300 m (200 µm PCS)",
+      interface: "TTL / RedLink",
+      fiber: "SI POF / 200 µm PCS",
+      temp: "-40~85°C",
+      wavelength: "650 nm",
+      supply: "",
+      desc: "FT10MxNR 是 Firecomms RedLink® 650 nm 光发射器系列。",
+      descEn: "FT10MxNR is a Firecomms RedLink® 650 nm fiber optic transmitter family.",
+      features: ["非反相发射器", "水平、垂直或 30° 倾斜封装"],
+      featuresEn: ["Non-inverting transmitter", "Horizontal, vertical or 30° tilted packages"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FT-50MHI',
-      series: 'pof',
-      seriesName: 'SMI 媒体转换器',
-      seriesNameEn: 'SMI Media Converters',
-      rate: 50,
-      rateText: '50 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'MII / RMII',
-      temp: '-40~85°C',
-      fiber: 'POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/ft-50mhi.pdf',
-      desc: 'FT-50MHI 是 SMI 系列旗舰型号，50 Mbps 传输速率支持高速以太网应用，包括工业机器视觉和实时视频传输。专用 PHY 接口确保与工业以太网控制器的无缝集成。',
-      descEn: 'The FT-50MHI is the flagship model of the SMI series, 50 Mbps transmission rate supporting high-speed Ethernet applications including industrial machine vision and real-time video transmission. Dedicated PHY interface ensures seamless integration with industrial Ethernet controllers.',
-      features: [
-        '50 Mbps 超高速 SMI 媒体转换',
-        'MII / RMII 双接口兼容',
-        '支持工业机器视觉高速数据流',
-        'POF 光纤 50m 零延迟传输',
-        '-40~85°C 超宽温度范围',
-        '实时视频传输优化',
-        '工业级 EMC 兼容'
-      ],
-      featuresEn: [
-        '50 Mbps ultra-high-speed SMI media conversion',
-        'MII / RMII dual interface compatible',
-        'Supports industrial machine vision high-speed data streams',
-        'POF fiber 50m zero-latency transmission',
-        '-40~85°C ultra-wide temperature range',
-        'Real-time video transmission optimized',
-        'Industrial-grade EMC compatible'
-      ],
-      applications: ['工业机器视觉高速链路', '实时工业视频监控', '高速以太网光纤延伸', '自动化测试与测量系统'],
-      applicationsEn: ['Industrial machine vision high-speed links', 'Real-time industrial video surveillance', 'High-speed Ethernet fiber extension', 'Automated test and measurement systems']
+      datasheetModels: ['FT50MxxR', 'FT50MHIR', 'FT50MHNR', 'FT50MVIR', 'FT50MVNR', 'FT50MWIR', 'FT50MWNR'],
+      series: "redlink",
+      seriesName: "RedLink® 光纤器件",
+      seriesNameEn: "RedLink® Fiber Optic Components",
+      rate: 50,
+      rateText: "DC–50 MBd",
+      distance: "50 m (SI POF) / 100 m (200 µm PCS)",
+      interface: "TTL / RedLink",
+      fiber: "SI POF / 200 µm PCS",
+      temp: "-40~85°C",
+      wavelength: "650 nm",
+      supply: "3.3 V / 5 V",
+      desc: "FT50MxxR 是 Firecomms RedLink® 650 nm 光发射器系列。",
+      descEn: "FT50MxxR is a Firecomms RedLink® 650 nm fiber optic transmitter family.",
+      features: ["有反相和非反相选项", "水平、垂直或 30° 倾斜封装"],
+      featuresEn: ["Inverting and non-inverting options", "Horizontal, vertical or 30° tilted packages"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FE50MKIR',
       series: 'pof',
       seriesName: 'SMI 媒体转换器',
       seriesNameEn: 'SMI Media Converters',
-      rate: 100,
-      rateText: '100 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: '10/100 Ethernet',
-      temp: '-40~85°C',
-      fiber: 'POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fe50mkir.pdf',
-      desc: 'FE50MKIR 是 Firecomms 媒体转换器系列的全功能 100 Mbps 以太网型号，支持 SC/ST 双接口，兼容 10Mbps 和 100Mbps 自适应，是工业以太网 POF 光纤网络部署的即插即用解决方案。',
-      descEn: 'The FE50MKIR is the full-featured 100 Mbps Ethernet model of the Firecomms media converter series, supporting SC/ST dual interfaces, auto-negotiable 10Mbps and 100Mbps, a plug-and-play solution for industrial Ethernet POF fiber network deployment.',
-      features: [
-        '100 Mbps 全双工以太网媒体转换',
-        'SC / ST 双光纤接口',
-        '10/100 Mbps 自适应',
-        '即插即用，无需配置',
-        'POF 光纤 50m 延伸',
-        '-40~85°C 宽温等级',
-        '兼容标准以太网交换机和路由器'
-      ],
-      featuresEn: [
-        '100 Mbps full-duplex Ethernet media conversion',
-        'SC / ST dual fiber interfaces',
-        '10/100 Mbps auto-negotiation',
-        'Plug-and-play, no configuration required',
-        'POF fiber 50m extension',
-        '-40~85°C wide temperature grade',
-        'Compatible with standard Ethernet switches and routers'
-      ],
-      applications: ['工业以太网 POF 光纤布线', '工厂网络光纤延伸', '设备间光纤互联', '工业网络升级改造'],
-      applicationsEn: ['Industrial Ethernet POF fiber wiring', 'Factory network fiber extension', 'Inter-equipment fiber interconnection', 'Industrial network upgrade and retrofit']
+      rate: 50,
+      rateText: "DC–50 MBd",
+      wavelength: "650 nm",
+      distance: "50 m (SI POF)",
+      interface: "TTL / OptoLock®",
+      supply: "3.3 V / 5 V",
+      temp: "-40~85°C",
+      fiber: "1 mm SI POF",
+      desc: "FE50MKIR 是 Firecomms OptoLock® 双工光纤收发器，发射端非反相，接收端反相。",
+      descEn: "FE50MKIR is a Firecomms OptoLock® duplex fiber optic transceiver with a non-inverting transmitter and inverting receiver.",
+      features: ["650 nm RCLED", "推挽 TTL 兼容 CMOS 接收输出", "供电 3.3 V 或 5 V"],
+      featuresEn: ["650 nm RCLED", "Push-pull TTL-compatible CMOS receiver output", "3.3 V or 5 V supply"],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'FE50MSIR',
       series: 'pof',
       seriesName: 'SMI 媒体转换器',
       seriesNameEn: 'SMI Media Converters',
-      rate: 100,
-      rateText: '100 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: '10/100 Ethernet',
-      temp: '-40~85°C',
-      fiber: 'POF',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fe50msir.pdf',
-      desc: 'FE50MSIR 是媒体转换器系列 100 Mbps SC 接口型号，专为需要 SC 接口标准化的工业应用设计，与标准 SC 光纤跳线完全兼容，是工业现场总线光纤化的可靠方案。',
-      descEn: 'The FE50MSIR is the 100 Mbps SC interface model of the media converter series, designed specifically for industrial applications requiring standardized SC interfaces, fully compatible with standard SC fiber patch cables, a reliable solution for industrial fieldbus fiber conversion.',
-      features: [
-        '100 Mbps 以太网 SC 接口媒体转换',
-        '标准 SC 端口完全兼容',
-        '10/100 Mbps 自动协商',
-        '即插即用无配置',
-        'POF 光纤 50m',
-        '-40~85°C 宽温设计',
-        'DIN 导轨安装兼容'
-      ],
-      featuresEn: [
-        '100 Mbps Ethernet SC interface media conversion',
-        'Standard SC port fully compatible',
-        '10/100 Mbps auto-negotiation',
-        'Plug-and-play without configuration',
-        'POF fiber 50m',
-        '-40~85°C wide temperature design',
-        'DIN rail mounting compatible'
-      ],
-      applications: ['工业现场总线光纤化', '标准 SC 接口工业网络', '工厂自动化 POF 系统', 'SC 接口设备互联'],
-      applicationsEn: ['Industrial fieldbus fiber conversion', 'Standard SC interface industrial networks', 'Factory automation POF systems', 'SC interface equipment interconnection']
+      datasheetModels: ['FE50MSNR'],
+      rate: 50,
+      rateText: "DC–50 MBd",
+      wavelength: "650 nm",
+      distance: "50 m (SI POF)",
+      interface: "TTL / SMI",
+      supply: "3.3 V / 5 V",
+      temp: "-40~85°C",
+      fiber: "1 mm SI POF",
+      desc: "FE50MSIR 是 Firecomms SMI 双工光纤收发器，发射端非反相，接收端反相。",
+      descEn: "FE50MSIR is a Firecomms SMI duplex fiber optic transceiver with a non-inverting transmitter and inverting receiver.",
+      features: ["650 nm RCLED", "推挽 TTL 兼容 CMOS 接收输出", "供电 3.3 V 或 5 V"],
+      featuresEn: ["650 nm RCLED", "Push-pull TTL-compatible CMOS receiver output", "3.3 V or 5 V supply"],
+      applications: [],
+      applicationsEn: [],
+      datasheetNote: {"zh": "原厂预发布规格书。设计前请确认适用版本。", "en": "Preliminary manufacturer datasheet. Confirm the applicable revision before designing."},
     },
     {
-      id: 'FE50MKNR',
+      id: 'FY-ENC-KSU',
       series: 'pof',
       seriesName: 'SMI 媒体转换器',
       seriesNameEn: 'SMI Media Converters',
       rate: 100,
       rateText: '100 Mbps',
       wavelength: '650 nm',
-      distance: '50 m',
-      interface: '10/100 Ethernet',
-      temp: '-40~85°C',
-      fiber: 'POF',
+      distance: '80 m',
+      interface: 'OptoLock® + RJ-45',
+      temp: '-10~60°C',
+      fiber: 'POF 2.2 mm',
+      status: 'available',
+      statusText: '✅ 在售',
+      statusTextEn: '✅ In Stock',
+      datasheet: '/fy-enc-ksu.pdf',
+      desc: 'FY-ENC-KSU 是 Firecomms Fast Ethernet CAT5 转 POF 媒体转换器外置盒，1 个 125 Mbps OptoLock® 光纤口 + 1 个 100 Mbps RJ-45 以太网口，即插即用无需驱动/固件，5 V USB 供电，是 IPTV、机器人、工业以太网 POF 延伸的理想桥梁设备。',
+      descEn: 'The FY-ENC-KSU is a Firecomms Fast Ethernet CAT5 to POF media converter external box, featuring 1× 125 Mbps OptoLock® fiber port + 1× 100 Mbps RJ-45 Ethernet port, plug-and-play with no drivers/firmware required, 5 V USB powered, an ideal bridge device for IPTV, robotics, and industrial Ethernet POF extension.',
+      features: [
+        'CAT5 以太网转 POF 光纤媒体转换',
+        'OptoLock® 专利免锁紧光纤接口（2.2 mm POF）',
+        '100 Mbps Fast Ethernet / 125 MBd 高速传输',
+        'POF 光纤 80 米传输距离',
+        '650 nm RCLED 高光耦合发射器',
+        'IEEE 802.3u Fast Ethernet 标准兼容',
+        '5 V USB 供电 / 低功耗',
+        'Auto MDIX 自动识别交叉网线',
+        '即插即用，免驱动免配置',
+        'Class 1 眼安全 / RoHS / CE 认证'
+      ],
+      featuresEn: [
+        'CAT5 Ethernet to POF optical media conversion',
+        'OptoLock® patented lockless fiber interface (2.2 mm POF)',
+        '100 Mbps Fast Ethernet / 125 MBd high-speed transmission',
+        'POF fiber 80 m transmission distance',
+        '650 nm RCLED high-coupling transmitter',
+        'IEEE 802.3u Fast Ethernet standard compliant',
+        '5 V USB powered / low power consumption',
+        'Auto MDIX automatic crossover detection',
+        'Plug-and-play, no drivers or configuration required',
+        'Class 1 eye-safe / RoHS / CE certified'
+      ],
+      applications: ['高压设备点对点 Fast Ethernet 链路', '工业环境机器人组网', '医疗设备 POF 连接', '抗 EMI 安全/防篡改网络', 'IPTV over Plastic Optical Fiber'],
+      applicationsEn: ['Point-to-point Fast Ethernet links in high-voltage equipment', 'Networking of robots in industrial environment', 'Connection of medical devices', 'Secure/tamperproof network with EMI immunity', 'IPTV over Plastic Optical Fiber (POF)']
+    },
+    {
+      id: 'FE50MKNR',
+      series: 'pof',
+      seriesName: 'SMI 媒体转换器',
+      seriesNameEn: 'SMI Media Converters',
       status: 'available',
       statusText: '✅ 在售',
       statusTextEn: '✅ In Stock',
       datasheet: 'assets/pdf/fe50mknr.pdf',
-      desc: 'FE50MKNR 是 Firecomms 媒体转换器系列的高阶型号，支持双 SC 接口，适合需要链路冗余或全双工通讯的工业应用，即插即用设计简化了 POF 网络的部署和调试。',
-      descEn: 'The FE50MKNR is the advanced model of the Firecomms media converter series, supporting dual SC interfaces, suitable for industrial applications requiring link redundancy or full-duplex communication, plug-and-play design simplifies POF network deployment and commissioning.',
-      features: [
-        '100 Mbps 双 SC 接口高阶型号',
-        '支持链路冗余和全双工',
-        '10/100 Mbps 自适应协商',
-        'POF 光纤 50m',
-        '-40~85°C 宽温工业级',
-        '即插即用免配置',
-        'SC/SC 双端口光纤输出'
-      ],
-      featuresEn: [
-        '100 Mbps dual SC interface advanced model',
-        'Supports link redundancy and full-duplex',
-        '10/100 Mbps auto-negotiation',
-        'POF fiber 50m',
-        '-40~85°C wide temperature industrial grade',
-        'Plug-and-play, no configuration',
-        'SC/SC dual-port fiber output'
-      ],
-      applications: ['需要链路冗余的工业网络', '全双工高速工业通讯', 'SC/SC 双链路系统', '关键基础设施光纤网络'],
-      applicationsEn: ['Industrial networks requiring link redundancy', 'Full-duplex high-speed industrial communication', 'SC/SC dual-link systems', 'Critical infrastructure fiber networks']
+      rate: 50,
+      rateText: "DC–50 MBd",
+      wavelength: "650 nm",
+      distance: "50 m (SI POF)",
+      interface: "TTL / OptoLock®",
+      supply: "3.3 V / 5 V",
+      temp: "-40~85°C",
+      fiber: "1 mm SI POF",
+      desc: "FE50MKNR 是 Firecomms OptoLock® 双工光纤收发器，发射端非反相，接收端非反相。",
+      descEn: "FE50MKNR is a Firecomms OptoLock® duplex fiber optic transceiver with a non-inverting transmitter and non-inverting receiver.",
+      features: ["650 nm RCLED", "推挽 TTL 兼容 CMOS 接收输出", "供电 3.3 V 或 5 V"],
+      featuresEn: ["650 nm RCLED", "Push-pull TTL-compatible CMOS receiver output", "3.3 V or 5 V supply"],
+      applications: [],
+      applicationsEn: [],
     },
 
     // ---- Evaluation Kits (4 models) ----
@@ -911,160 +731,96 @@
       series: 'kit',
       seriesName: '评估套件',
       seriesNameEn: 'Evaluation Kits',
-      rate: null,
-      rateText: '1~50 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'USB / RS232',
-      temp: null,
       tempText: '—',
-      fiber: '1m POF ×2',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
       datasheet: 'no-datasheet',
-      desc: 'EVAL-POF-01 是 Firecomms RedLink® 系列通用评估套件，支持 FR01MH 至 FR50MH 全系列 RedLink® 收发器评估。附带 USB/RS232 双接口，即插即用 LED 诊断指示，是工程师快速验证 POF 光纤通讯性能的首选工具。',
-      descEn: 'The EVAL-POF-01 is the universal evaluation kit for the Firecomms RedLink® series, supporting evaluation of all FR01MH to FR50MH RedLink® transceivers. Equipped with USB/RS232 dual interfaces, plug-and-play LED diagnostic indicators, the preferred tool for engineers to quickly verify POF fiber communication performance.',
-      features: [
-        '兼容 FR01MH ~ FR50MH 全系列 RedLink® 型号',
-        'USB 和 RS232 双主机接口',
-        '即插即用 LED 诊断状态指示',
-        '附送 1m POF 跳线 ×2',
-        '支持 Windows 即插即用驱动',
-        '传输距离测试用 50m POF（需另购）',
-        '即开即用，无需软件配置'
-      ],
-      featuresEn: [
-        'Compatible with all RedLink® models FR01MH ~ FR50MH',
-        'USB and RS232 dual host interfaces',
-        'Plug-and-play LED diagnostic status indicators',
-        'Includes 2× 1m POF patch cables',
-        'Supports Windows plug-and-play driver',
-        '50m POF for distance testing (sold separately)',
-        'Ready to use out of the box, no software configuration'
-      ],
-      applications: ['RedLink® 收发器性能评估', 'POF 光纤通讯方案验证', '客户样机演示', '工厂验收测试'],
-      applicationsEn: ['RedLink® transceiver performance evaluation', 'POF fiber communication solution verification', 'Customer prototype demonstration', 'Factory acceptance testing']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请确认套件配置",
+      statusTextEn: "Confirm kit configuration",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'EVAL-POF-02',
       series: 'kit',
       seriesName: '评估套件',
       seriesNameEn: 'Evaluation Kits',
-      rate: null,
-      rateText: '125~1000 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'USB',
-      temp: null,
       tempText: '—',
-      fiber: '1m POF ×2',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
       datasheet: 'no-datasheet',
-      desc: 'EVAL-POF-02 是 Firecomms OptoLock® 系列 FB 全型号评估套件，USB 接口连接即插即用，支持速率可调和眼图测试功能，是评估 OptoLock® 高速光纤收发器的完整解决方案。',
-      descEn: 'The EVAL-POF-02 is the complete evaluation kit for the Firecomms OptoLock® series all FB models, USB interface plug-and-play connection, supports adjustable data rate and eye diagram testing functions, a complete solution for evaluating OptoLock® high-speed fiber optic transceivers.',
-      features: [
-        '兼容 FB1M2KPR / FB2M5KVR / FB2M5KPR / FB00AKAR',
-        'USB 即插即用连接',
-        '可调数据速率测试',
-        '内置眼图测试功能',
-        '附 1m POF 跳线 ×2',
-        '支持 50m 距离性能验证',
-        '即开即用，无需配置驱动'
-      ],
-      featuresEn: [
-        'Compatible with FB1M2KPR / FB2M5KVR / FB2M5KPR / FB00AKAR',
-        'USB plug-and-play connection',
-        'Adjustable data rate testing',
-        'Built-in eye diagram testing function',
-        'Includes 2× 1m POF patch cables',
-        'Supports 50m distance performance verification',
-        'Ready to use, no driver configuration required'
-      ],
-      applications: ['OptoLock® 高速收发器评估', '工业以太网 POF 方案验证', '千兆 POF 网络测试', '研发与测试部门'],
-      applicationsEn: ['OptoLock® high-speed transceiver evaluation', 'Industrial Ethernet POF solution verification', 'Gigabit POF network testing', 'R&D and testing departments']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请确认套件配置",
+      statusTextEn: "Confirm kit configuration",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'EVAL-POF-03',
       series: 'kit',
       seriesName: '评估套件',
       seriesNameEn: 'Evaluation Kits',
-      rate: null,
-      rateText: '125~250 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'USB / RS232',
-      temp: null,
       tempText: '—',
-      fiber: 'LC Duplex ×2',
-      status: 'available',
-      statusText: '✅ 在售',
-      statusTextEn: '✅ In Stock',
       datasheet: 'no-datasheet',
-      desc: 'EVAL-POF-03 是 LC 光纤收发器系列 FB 全型号专用评估套件，LC Duplex 跳线附赠，USB/RS232 双接口支持 BER 误码率测试，是评估 LC 系列 POF 收发器的完整工具包。',
-      descEn: 'The EVAL-POF-03 is the dedicated evaluation kit for the LC fiber optic transceiver series all FB models, LC Duplex patch cables included, USB/RS232 dual interfaces support BER (Bit Error Rate) testing, a complete toolkit for evaluating LC series POF transceivers.',
-      features: [
-        '兼容 FB1M2LPR / FB2M5LVR / FB2M5LPR 全系列 LC 型号',
-        'USB / RS232 双评估接口',
-        '支持 BER 误码率精确测试',
-        '附 LC Duplex 跳线 ×2',
-        '即插即用无需配置',
-        '支持 50m LC POF 测试',
-        '工业现场测试首选工具'
-      ],
-      featuresEn: [
-        'Compatible with all LC series FB1M2LPR / FB2M5LVR / FB2M5LPR',
-        'USB / RS232 dual evaluation interfaces',
-        'Supports precise BER (Bit Error Rate) testing',
-        'Includes LC Duplex patch cables ×2',
-        'Plug-and-play, no configuration required',
-        'Supports 50m LC POF testing',
-        'Preferred tool for industrial field testing'
-      ],
-      applications: ['LC 系列 POF 收发器评估', 'Profinet/EtherNet/IP 兼容性测试', '工厂验收测试', '技术销售演示'],
-      applicationsEn: ['LC series POF transceiver evaluation', 'Profinet/EtherNet/IP compatibility testing', 'Factory acceptance testing', 'Technical sales demonstration']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请确认套件配置",
+      statusTextEn: "Confirm kit configuration",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     },
     {
       id: 'EVAL-POF-MED',
       series: 'kit',
       seriesName: '评估套件',
       seriesNameEn: 'Evaluation Kits',
-      rate: null,
-      rateText: '1~50 Mbps',
-      wavelength: '650 nm',
-      distance: '50 m',
-      interface: 'USB',
-      temp: null,
       tempText: '—',
-      fiber: '医疗级光纤',
-      status: 'demand',
-      statusText: '◐ 按需求',
-      statusTextEn: '◐ On Demand',
       datasheet: 'no-datasheet',
-      desc: 'EVAL-POF-MED 是 Firecomms 专为医疗级 POF 光纤通讯方案设计的评估套件，符合医疗行业相关标准，用于医疗影像设备、手术室设备和患者监护系统的光纤通讯方案评估与认证。',
-      descEn: 'The EVAL-POF-MED is Firecomms evaluation kit specifically designed for medical-grade POF fiber communication solutions, compliant with relevant medical industry standards, for evaluation and certification of fiber communication solutions in medical imaging equipment, operating room devices, and patient monitoring systems.',
-      features: [
-        '专为医疗级 POF 方案评估设计',
-        '符合医疗行业相关标准',
-        '支持医疗影像设备光纤测试',
-        '支持患者监护系统评估',
-        'USB 即插即用接口',
-        '医疗级光纤跳线配置',
-        '提供认证所需测试数据'
-      ],
-      featuresEn: [
-        'Designed specifically for medical-grade POF solution evaluation',
-        'Compliant with relevant medical industry standards',
-        'Supports medical imaging equipment fiber testing',
-        'Supports patient monitoring system evaluation',
-        'USB plug-and-play interface',
-        'Medical-grade fiber optic cable configuration',
-        'Provides certification-required test data'
-      ],
-      applications: ['医疗影像设备光纤通讯', '手术室设备 POF 网络', '患者监护系统', '医疗设备认证测试'],
-      applicationsEn: ['Medical imaging equipment fiber communication', 'Operating room device POF networks', 'Patient monitoring systems', 'Medical device certification testing']
+      rate: 0,
+      rateText: "",
+      distance: "",
+      wavelength: "",
+      interface: "",
+      fiber: "",
+      temp: "",
+      status: "demand",
+      statusText: "请确认套件配置",
+      statusTextEn: "Confirm kit configuration",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
+      features: [],
+      featuresEn: [],
+      applications: [],
+      applicationsEn: [],
     }
   ];
 
@@ -1152,6 +908,52 @@
       if (!seen[fc]) { seen[fc] = 1; out.push(fc); }
     }
     return out;
+  }
+
+  function findProduct(model) {
+    var key = model.toUpperCase();
+    return PRODUCT_DATA.find(function (product) { return product.id.toUpperCase() === key; }) ||
+      PRODUCT_DATA.find(function (product) {
+        return (product.datasheetModels || []).some(function (part) { return part.toUpperCase() === key; }) ||
+          productSkus(product.id).includes(key);
+      }) ||
+      PRODUCT_DATA.find(function (product) { return product.id === skuFamily(key); });
+  }
+
+  function datasheetPath(product, model) {
+    if (!product.datasheet || product.datasheet === 'no-datasheet') return '';
+    var key = model.toUpperCase();
+    var covered = product.datasheetModels || product.skus || [];
+    if (product.id.toUpperCase() !== key && !covered.some(function (part) { return part.toUpperCase() === key; })) return '';
+    return '/' + product.datasheet.replace(/^\//, '');
+  }
+
+  function modelPageHref(isZh, model) {
+    return (isZh ? '/' : '/en/') + 'product-detail.html?model=' + encodeURIComponent(model);
+  }
+
+  function contactHref(isZh, models, topic) {
+    var params = new URLSearchParams({ topic: topic });
+    if (models.length) params.set('model', models.join(' / '));
+    return (isZh ? '/' : '/en/') + 'contact.html?' + params.toString() + '#contact-form';
+  }
+
+  function modelCategory(product, isZh) {
+    if (product.series === 'kit') return isZh ? '评估套件' : 'Evaluation Kit';
+    if (/^FT/.test(product.id)) return isZh ? 'RedLink® 光纤发射器' : 'RedLink® Fiber Optic Transmitter';
+    if (/^FR/.test(product.id)) return isZh ? 'RedLink® 光纤接收器' : 'RedLink® Fiber Optic Receiver';
+    if (product.id === 'FB00AKAR') return isZh ? 'OptoLock® 模拟光纤收发器' : 'OptoLock® Analog Fiber Optic Transceiver';
+    if (product.id === 'FB2M5PVR') return isZh ? 'RedLink® 双工光纤收发器' : 'RedLink® Duplex Fiber Optic Transceiver';
+    if (/^FE/.test(product.id)) return product.id.startsWith('FE50MK')
+      ? (isZh ? 'OptoLock® 光纤收发器' : 'OptoLock® Fiber Optic Transceiver')
+      : (isZh ? 'SMI 光纤收发器' : 'SMI Fiber Optic Transceiver');
+    if (product.series === 'pof') return isZh ? '光纤媒体转换器' : 'Fiber Optic Media Converter';
+    return isZh ? product.seriesName : product.seriesNameEn.replace(/Transceivers$/, 'Transceiver');
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { products: PRODUCT_DATA, productSkus, findProduct, modelPageHref, contactHref, datasheetPath };
+    return;
   }
 
   /* Avago part numbers matching a query (exact or partial). */
@@ -1299,7 +1101,7 @@
      ============================================================= */
   function initLangSwitch() {
     var supported = ['index.html', 'about.html', 'contact.html', 'cross-ref.html', 'products.html', 'product-index.html', 'product-detail.html', 'solutions.html'];
-    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+    document.querySelectorAll('.lang-btn, .mobile-menu a[data-lang]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
         var targetLang = this.getAttribute('data-lang');
@@ -1428,6 +1230,10 @@
     var selectedSeries = (params.get('series') || '').split(',').filter(Boolean);
     var selectedRates = (params.get('rate') || '').split(',').filter(Boolean).map(function (r) { return parseInt(r); });
     var selectedIface = (params.get('iface') || '').split(',').filter(Boolean);
+    var distanceFilter = document.getElementById('filter-distance');
+    var minimumDistance = params.get('distance') || '';
+    if (!Number.isFinite(Number(minimumDistance)) || Number(minimumDistance) <= 0) minimumDistance = '';
+    if (distanceFilter) distanceFilter.value = minimumDistance;
     var selectedTemp = params.get('temp') || '';
     var selectedStatus = params.get('status') || '';
     var query = params.get('q') || '';
@@ -1472,7 +1278,7 @@
       'dil': ['DIL'],
       'ttl': ['TTL'],
       'mii': ['MII / RMII'],
-      'ethernet': ['10/100 Ethernet']
+      'ethernet': ['10/100 Ethernet', 'RJ-45']
     };
 
     function filterProducts() {
@@ -1496,6 +1302,7 @@
           }
           if (!match) return false;
         }
+        if (minimumDistance && !(parseFloat(p.distance) >= Number(minimumDistance))) return false;
         // Temperature filter
         if (selectedTemp && p.temp !== selectedTemp) return false;
         // Status filter
@@ -1505,6 +1312,7 @@
           var q = query.toLowerCase();
           var match = (
             p.id.toLowerCase().indexOf(q) > -1 ||
+            (p.datasheetModels || []).some(function (model) { return model.toLowerCase().includes(q); }) ||
             p.seriesName.toLowerCase().indexOf(q) > -1 ||
             p.seriesNameEn.toLowerCase().indexOf(q) > -1 ||
             p.rateText.toLowerCase().indexOf(q) > -1 ||
@@ -1540,7 +1348,6 @@
       var langParam = new URLSearchParams(window.location.search).get('lang');
       if (/\/en\//.test(window.location.pathname)) isZh = false;
       if (langParam === 'en') isZh = false;
-      var currentLang = langParam || (/^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'zh');
 
       // Sort
       var sortBy = (document.getElementById('sort-select') || {}).value || 'default';
@@ -1570,23 +1377,24 @@
           '<div class="avago-inline-header">' +
             '<span class="avago-inline-icon">&#128260;</span>' +
             '<span class="avago-inline-title">' + (isZh ? 'Avago / HP 替代型号对照' : 'Avago / HP Cross Reference') + '</span>' +
-            '<span class="avago-inline-query">&nbsp;<code>' + (query || '').trim() + '</code></span>' +
+            '<span class="avago-inline-query">&nbsp;<code>' + escHtml(query) + '</code></span>' +
           '</div>' +
           '<div class="avago-inline-pairs">' +
             uniqHits.map(function (h) {
-              var fcLink = h.family
-                ? '<a href="product-detail.html?model=' + h.family + '&lang=' + currentLang + '"><code class="fc-code">' + h.fc + '</code></a>'
+              var fcLink = findProduct(h.fc)
+                ? '<a href="' + modelPageHref(isZh, h.fc) + '"><code class="fc-code">' + h.fc + '</code></a>'
                 : '<code class="fc-code">' + h.fc + '</code>';
               return '<div class="avago-inline-pair">' +
                 '<code class="avago-code">' + h.avago + '</code>' +
                 '<span class="avago-arrow">&#8594;</span>' +
                 fcLink +
-                (h.family ? '<a href="product-detail.html?model=' + h.family + '&lang=' + currentLang + '" class="btn btn-outline btn-xs">&#128194; 参数</a>' : '') +
+                '<a href="' + escHtml(contactHref(isZh, [h.avago, h.fc], isZh ? '替代核对：引脚、极性与链路条件' : 'Replacement review: pinout, polarity and link conditions')) + '" class="btn btn-outline btn-xs">' +
+                  (isZh ? '请芯聚核对这组型号' : 'Ask SIMACITY to check this pair') + '</a>' +
               '</div>';
             }).join('')
           + '</div>' +
           '<div class="avago-inline-foot">' +
-            '<span>' + (isZh ? '共 ' + uniqHits.length + ' 组对照（' + (uniqHits.filter(function (h) { return !!h.family; }).length) + ' 个可点产品）' : uniqHits.length + ' match' + (uniqHits.length > 1 ? 'es' : '') + ' (' + uniqHits.filter(function (h) { return !!h.family; }).length + ' clickable)') + '</span>' +
+            '<span>' + (isZh ? '共 ' + uniqHits.length + ' 组对照（' + (uniqHits.filter(function (h) { return !!findProduct(h.fc); }).length) + ' 个可点产品）' : uniqHits.length + ' match' + (uniqHits.length > 1 ? 'es' : '') + ' (' + uniqHits.filter(function (h) { return !!findProduct(h.fc); }).length + ' clickable)') + '</span>' +
             '<a href="cross-ref.html?q=' + encodeURIComponent((query || '').trim()) + '" class="btn btn-outline btn-sm">' + (isZh ? '查看完整对照表 &#8594;' : 'Full cross-reference &#8594;') + '</a>' +
           '</div>' +
         '</div>';
@@ -1623,10 +1431,15 @@
           specHtml += '<span class="model-spec"><span class="model-spec-label">' + (isZh ? '温度' : 'Temperature') + '</span><span class="model-spec-value">' + p.temp + '</span></span>';
         }
 
-        return '<a href="product-detail.html?model=' + p.id + '&lang=' + currentLang + '" class="product-list-item" data-id="' + p.id + '">' +
+        var matchingSku = productSkus(p.id).concat(p.datasheetModels || []).find(function (sku) { return sku.toLowerCase() === query.toLowerCase(); });
+        var model = matchingSku || p.id;
+        if (p.distance) {
+          specHtml += '<span class="model-spec"><span class="model-spec-label">' + (isZh ? '距离' : 'Distance') + '</span><span class="model-spec-value">' + p.distance + '</span></span>';
+        }
+        return '<a href="' + modelPageHref(isZh, model) + '" class="product-list-item" data-id="' + p.id + '">' +
           '<span class="series-tag ' + meta.tagClass + '">' + seriesName + '</span>' +
           '<span class="model-info">' +
-          '<span class="model-name">' + p.id + '</span>' +
+          '<span class="model-name">' + model + '</span>' +
           '<span class="model-series">' + seriesName + '</span>' +
           (function () {
             var sk = productSkus(p.id);
@@ -1642,8 +1455,10 @@
       productList.innerHTML = avagoResultHtml + '<div class="product-list-inner">' + html + '</div>';
 
       if (resultMeta) {
-        resultMeta.innerHTML = '共找到 <strong>' + all.length + '</strong> 个产品' +
-          (all.length > perPage ? '，显示 ' + ((page - 1) * perPage + 1) + '-' + Math.min(page * perPage, all.length) : '');
+        var pageRange = (start + 1) + '–' + Math.min(start + perPage, all.length);
+        resultMeta.innerHTML = isZh
+          ? '共找到 <strong>' + all.length + '</strong> 个产品' + (all.length > perPage ? '，显示 ' + pageRange : '')
+          : '<strong>' + all.length + '</strong> products found' + (all.length > perPage ? ', showing ' + pageRange : '');
       }
 
       // Pagination
@@ -1725,12 +1540,21 @@
       });
     });
 
+    if (distanceFilter) distanceFilter.addEventListener('change', function () {
+      minimumDistance = distanceFilter.validity.valid ? distanceFilter.value : '';
+      currentPage = 1;
+      updateURL();
+      renderList(currentPage);
+    });
+
     // Filter reset button
     var resetBtn = document.getElementById('filter-reset');
     resetBtn && resetBtn.addEventListener('click', function () {
       selectedSeries = [];
       selectedRates = [];
       selectedIface = [];
+      minimumDistance = '';
+      if (distanceFilter) distanceFilter.value = '';
       selectedTemp = '';
       selectedStatus = '';
       query = '';
@@ -1760,6 +1584,7 @@
       if (selectedSeries.length) p.set('series', selectedSeries.join(','));
       if (selectedRates.length) p.set('rate', selectedRates.join(','));
       if (selectedIface.length) p.set('iface', selectedIface.join(','));
+      if (minimumDistance) p.set('distance', minimumDistance);
       if (selectedTemp) p.set('temp', selectedTemp);
       if (selectedStatus) p.set('status', selectedStatus);
       if (query) p.set('q', query);
@@ -1781,37 +1606,68 @@
     if (!detailPage) return;
 
     var params = new URLSearchParams(window.location.search);
-    var modelId = params.get('model');
+    var modelId = (params.get('model') || '').trim();
     var lang = params.get('lang') || (/^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'zh');
 
-    if (!modelId) {
-      showNotFound(lang);
-      return;
-    }
-
-    var product = PRODUCT_DATA.filter(function (p) { return p.id === modelId; })[0];
-    if (!product) {
-      var familyId = skuFamily(modelId.toUpperCase());
-      product = PRODUCT_DATA.filter(function (p) { return p.id === familyId; })[0];
-    }
-
+    var product = /^[A-Za-z0-9-]+$/.test(modelId) && findProduct(modelId);
     if (!product) {
       showNotFound(lang);
       return;
     }
 
     var isZh = lang !== 'en';
+    var modelKey = modelId.toUpperCase();
+    var model = [product.id].concat(product.datasheetModels || []).find(function (part) {
+      return part.toUpperCase() === modelKey;
+    }) || modelKey;
+    var heading = 'Firecomms ' + model + ' ' + modelCategory(product, isZh);
+    var selectionLink = contactHref(isZh, [model], isZh ? '选型与链路核对' : 'Part selection and link review');
+    var datasheetLink = escHtml(contactHref(isZh, [model], isZh ? '索取原厂规格书' : 'Manufacturer datasheet request'));
+    var replacementChecks = {
+      FB1M2KPR: ['FB1M2LPR', '核对 Snap-lock 与 LC Duplex 光口、板端引脚和 PHY 电平，并按实际光纤与对端型号核对链路。', 'Compare the Snap-lock and LC Duplex optical ports, PCB pinout and PHY levels, then check the fiber and far-end part.'],
+      FB1M2LPR: ['FB1M2KPR', '核对 LC Duplex 与 Snap-lock 光口、板端引脚和 PHY 电平，并按实际光纤与对端型号核对链路。', 'Compare the LC Duplex and Snap-lock optical ports, PCB pinout and PHY levels, then check the fiber and far-end part.'],
+      FB2M5KVR: ['FB2M5LVR', '核对光口、与之匹配的光纤端接方式以及对端收发器。', 'Check the optical port, matching fiber termination and far-end transceiver.'],
+      FB2M5LVR: ['FB2M5KVR', '核对光口、与之匹配的光纤端接方式以及对端收发器。', 'Check the optical port, matching fiber termination and far-end transceiver.'],
+      FE50MKIR: ['FE50MKNR', '核对接收输出是否反相、输出电平以及主控的接收逻辑。', 'Verify receive-output polarity, output levels and the host’s expected logic.'],
+      FE50MKNR: ['FE50MKIR', '核对接收输出是否反相、输出电平以及主控的接收逻辑。', 'Verify receive-output polarity, output levels and the host’s expected logic.']
+    };
+    var comparison = replacementChecks[product.id];
+    var comparisonHtml = comparison
+      ? '<p>' + (isZh ? '对比 ' : 'Comparing with ') + '<a href="' + modelPageHref(isZh, comparison[0]) + '">' + comparison[0] + '</a>？ '
+        + comparison[isZh ? 1 : 2] + '</p>'
+      : '<p>' + (isZh ? '如需比较相近型号，请提供两个完整料号，并核对光口、板端引脚和信号电平；有极性选项时还需核对输出逻辑。'
+        : 'For a comparison, share both full part numbers and verify the optical port, board pinout and signal levels. Check output logic if polarity options are available.') + '</p>';
+    if (model === 'FE50MSNR') {
+      product = Object.assign({}, product, {
+        desc: 'FE50MSNR 是 Firecomms SMI 双工光纤收发器，发射端和接收端均为非反相。',
+        descEn: 'FE50MSNR is a Firecomms SMI duplex fiber optic transceiver with non-inverting transmit and receive channels.'
+      });
+    }
     var meta = SERIES_META[product.series] || SERIES_META.redlink;
     var statusClass = product.status === 'available' ? 'available' : 'demand';
 
-    // PDF paths (adapt to /en/ subdirectory)
-    var isEnDir = window.location.pathname.indexOf('/en/') !== -1;
-    var pathPrefix = isEnDir ? '../' : '';
-    var pdfPath = product.datasheet;
-    if (pdfPath && pdfPath.indexOf('assets/pdf/') === 0) {
-      pdfPath = pathPrefix + pdfPath;
+    // Keep local PDFs on the same path in both languages.
+    var pdfPath = datasheetPath(product, model);
+    var unconfirmedVariant = !pdfPath && product.id !== model;
+    if (unconfirmedVariant) {
+      product = {
+        id: product.id,
+        series: product.series,
+        seriesName: product.seriesName,
+        seriesNameEn: product.seriesNameEn,
+        status: 'demand',
+        statusText: '请核对料号',
+        statusTextEn: 'Verify part number',
+        desc: '此候选订购号缺少匹配的原厂规格书。请核对完整料号、封装和极性。',
+        descEn: 'Request a matching manufacturer datasheet to verify this candidate part number, package and polarity.'
+      };
+      comparisonHtml = '';
+      statusClass = 'demand';
     }
-    var hasPdf = pdfPath && pdfPath.indexOf('no-datasheet') === -1;
+    var familyReference = product.datasheetModels && model === product.id && /^(FR(?:01|05|10|50)MH|FT-(?:01|05|10|50)MH[I]?)$/.test(model);
+    var pdfLabel = familyReference
+      ? (isZh ? '下载原厂系列参考规格书（PDF）' : 'Download Manufacturer Family Datasheet (PDF)')
+      : (isZh ? '下载原厂规格书（PDF）' : 'Download Manufacturer Datasheet (PDF)');
 
     // Build spec rows
     var specItems = [];
@@ -1846,11 +1702,11 @@
       + '<span class="breadcrumb-sep">›</span>'
       + '<a href="' + '' + 'product-index.html?series=' + product.series + (isZh ? '&lang=zh' : '&lang=en') + '">' + (isZh ? product.seriesName : product.seriesNameEn) + '</a>'
       + '<span class="breadcrumb-sep">›</span>'
-      + '<span>' + product.id + '</span>';
+      + '<span>' + model + '</span>';
 
     // PDF section
     var pdfSectionHtml = '';
-    if (hasPdf) {
+    if (pdfPath) {
       pdfSectionHtml = ''
         + '<div class="spec-preview">'
         +   '<iframe id="pdf-preview-frame" src="' + pdfPath + '" width="100%" height="560" frameborder="0" title="' + (isZh ? 'PDF规格书预览' : 'PDF datasheet preview') + '"></iframe>'
@@ -1859,16 +1715,16 @@
         + '<div class="pdf-download-bar">'
         +   '<a id="pdf-download-link" href="' + pdfPath + '" download class="btn btn-red" style="flex:1;justify-content:center;">'
         +     '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'
-        +     (isZh ? '下载规格书 PDF' : 'Download Datasheet PDF')
+        +     pdfLabel
         +   '</a>'
         + '</div>';
     } else {
       pdfSectionHtml = ''
-        + '<div class="spec-preview-placeholder">'
+        + '<div class="spec-preview-placeholder" style="height:auto;">'
         +   '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
-        +   '<p>' + (isZh ? '暂无规格书，请联系获取' : 'Datasheet not available. Contact us.') + '</p>'
-        +   '<a href="contact.html' + (isZh ? '' : '?lang=en') + '#contact-form" class="btn btn-outline" style="font-size:.82rem;padding:10px 20px;">'
-        +     (isZh ? '联系获取规格书 →' : 'Request Datasheet →')
+        +   '<p>' + (isZh ? '请向上海芯聚索取与此料号匹配的原厂规格书。' : 'Ask SIMACITY for the manufacturer datasheet for this part.') + '</p>'
+        +   '<a href="' + datasheetLink + '" class="btn btn-outline" style="font-size:.82rem;padding:10px 20px;">'
+        +     (isZh ? '索取原厂规格书' : 'Request Manufacturer Datasheet')
         +   '</a>'
         + '</div>';
     }
@@ -1877,37 +1733,50 @@
     var layoutHtml = ''
       + '<div class="detail-main">'
       +   '<div class="breadcrumb" style="margin-bottom:24px;">' + breadcrumbHtml + '</div>'
-      +   '<h1 style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.2;">' + product.id + '</h1>'
+      +   '<h1 style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.2;">' + heading + '</h1>'
+      +   '<p class="detail-desc">' + (isZh ? 'Firecomms（飞尔康）是产品品牌，上海芯聚提供本地选型、原厂规格书、样品申请和询价支持。' : 'Firecomms is the product brand. Shanghai SIMACITY provides local support with part selection, manufacturer datasheets, sample requests and quotes.') + '</p>'
       +   (function () {
-            var sk = productSkus(product.id);
+            var sk = unconfirmedVariant ? [] : (product.skus || (product.datasheetModels || []).filter(function (part) { return !part.includes('x'); }));
             if (!sk.length) return '';
             return '<div class="detail-skus"><span class="detail-skus-label">' +
               (isZh ? '可订购型号' : 'Orderable SKUs') + '</span>' +
-              sk.map(function (s) { return '<code class="fc-code">' + s + '</code>'; }).join('') +
+              sk.map(function (s) { return '<a href="' + modelPageHref(isZh, s) + '"><code class="fc-code">' + s + '</code></a>'; }).join('') +
               '</div>';
           })()
       +   '<div class="detail-meta">'
       +     '<span class="prod-badge ' + meta.badgeClass + '">' + (isZh ? product.seriesName : product.seriesNameEn) + '</span>'
       +     '<span class="model-status ' + statusClass + '">' + (isZh ? product.statusText : product.statusTextEn) + '</span>'
       +   '</div>'
-      +   '<div class="detail-specs-grid">' + specsHtml + '</div>'
+      +   (specsHtml ? '<div class="detail-specs-grid">' + specsHtml + '</div>'
+        + '<p class="detail-spec-conditions">' + (isZh ? '目录参数供初步筛选。速率与距离需结合光纤类型、对端器件和测试条件，设计前请核对相应料号的原厂规格书。'
+          : 'Use these catalog values for screening. Rate and reach depend on the fiber, far-end device and test conditions. Check the manufacturer datasheet for the exact part before designing it in.') + '</p>' : '')
+      +   (familyReference ? '<p class="detail-spec-conditions">' + (isZh
+        ? '此网址使用站内历史索引名。选型和订购请使用原厂系列规格书的完整料号。'
+        : 'This URL uses the site’s legacy index name. Use the full part number in the manufacturer’s family datasheet when selecting and ordering.') + '</p>' : '')
       +   '<div class="detail-desc" id="detail-desc">' + (isZh ? product.desc : product.descEn) + '</div>'
       +   orderingHtml
-      +   '<div class="detail-features">'
+      +   (featuresHtml ? '<div class="detail-features">'
       +     '<h3>' + (isZh ? '产品特点' : 'Key Features') + '</h3>'
       +     '<ul id="detail-features">' + featuresHtml + '</ul>'
-      +   '</div>'
-      +   '<div class="detail-applications">'
+      +   '</div>' : '')
+      +   (appsHtml ? '<div class="detail-applications">'
       +     '<h3>' + (isZh ? '典型应用' : 'Typical Applications') + '</h3>'
       +     '<ul id="detail-applications">' + appsHtml + '</ul>'
-      +   '</div>'
+      +   '</div>' : '')
       + '</div>'
       + '<aside class="detail-sidebar">'
       +   pdfSectionHtml
+      +   '<section class="contact-mini">'
+      +     '<h4>' + (isZh ? '这个型号适合我的链路吗？' : 'Will this part work in my link?') + '</h4>'
+      +     '<p>' + (isZh
+        ? '如果你在评估 ' + model + '，请告诉上海芯聚目标速率、光纤类型、链路长度以及另一端的收发器型号。芯聚可协助对照原厂规格书，核对接口和链路条件；需要上板验证时，也可协助申请样品或询价。'
+        : 'Evaluating ' + model + '? Share the target data rate, fiber type, link length and far-end transceiver part number. SIMACITY can check the interface and link conditions against the manufacturer datasheet and help with sample requests or quotes for board validation.') + '</p>'
+      +     comparisonHtml
+      +   '</section>'
       +   '<div class="detail-actions">'
-      +     '<a href="contact.html' + (isZh ? '' : '?lang=en') + '#contact-form" class="btn btn-primary" id="contact-form-link">'
+      +     '<a href="' + escHtml(selectionLink) + '" class="btn btn-primary" id="contact-form-link">'
       +       '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'
-      +       (isZh ? '申请样片 / 咨询报价' : 'Request Sample / Get Quote')
+      +       (isZh ? '咨询 ' + model + ' 选型' : 'Ask SIMACITY about ' + model)
       +     '</a>'
       +     '<a href="tel:+862162271972" class="btn btn-outline">'
       +       '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.4a16 16 0 0 0 6 6l.85-.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.7 16.92z"/></svg>'
@@ -1924,18 +1793,25 @@
     // Inject into container
     var container = document.getElementById('detail-container');
     if (container) container.innerHTML = layoutHtml;
+    var floatingInquiry = document.querySelector('.floating-contact a.fc-btn-chat');
+    if (floatingInquiry) floatingInquiry.href = selectionLink;
 
     // Also update page title
-    document.title = product.id + (isZh ? ' | Firecomms中国' : ' | Firecomms China');
+    document.title = heading + (isZh ? ' | Firecomms中国' : ' | Firecomms China');
+    if (document.head) {
+      var canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      canonical.href = 'https://firecomms-cn.com' + modelPageHref(isZh, model);
+      document.head.appendChild(canonical);
+    }
   }
   function showNotFound(lang) {
-    var pathPrefix = (lang === 'en') ? '../' : '';
-    var detailMain = document.querySelector('.detail-main');
+    var detailMain = document.getElementById('detail-container');
     if (detailMain) {
       detailMain.innerHTML =
         '<div class="empty-state" style="padding:80px 0;">' +
         '<div class="empty-state-icon"><svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>' +
-        '<h3>' + (lang === 'en' ? 'Product Not Found' : '未找到该产品') + '</h3>' +
+        '<h1>' + (lang === 'en' ? 'Product Not Found' : '未找到该产品') + '</h1>' +
         '<p>' + (lang === 'en' ? 'The requested model does not exist. Please check the model number.' : '请求的产品型号不存在，请检查型号是否正确。') + '</p>' +
         '<br><a href="' + '' + 'product-index.html" class="btn btn-primary">' + (lang === 'en' ? 'Back to Products' : '返回产品中心') + '</a>' +
         '</div>';
@@ -1946,15 +1822,16 @@
      9. CONTACT FORM (contact.html)
      ============================================================= */
   function initContactForm() {
-    var form = document.getElementById('contact-form');
+    var form = document.getElementById('contact-form-inner') || document.getElementById('contact-form');
     if (!form) return;
 
-    var requiredFields = [
-      { id: 'f-name', msg: '请填写您的姓名 / Please enter your name' },
-      { id: 'f-company', msg: '请填写公司名称 / Please enter your company' },
-      { id: 'f-email', msg: '请填写邮箱 / Please enter your email' },
-      { id: 'f-message', msg: '请填写留言内容 / Please enter your message' }
-    ];
+    var params = new URLSearchParams(window.location.search);
+    [['model', 'f-product'], ['topic', 'f-topic']].forEach(function (field) {
+      var input = document.getElementById(field[1]);
+      if (input) input.defaultValue = (params.get(field[0]) || '').trim().slice(0, input.maxLength);
+    });
+
+    var messageInput = document.getElementById('f-message');
 
     function showError(inputId, msg) {
       var input = document.getElementById(inputId);
@@ -1982,12 +1859,14 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var hasError = false;
-      requiredFields.forEach(function (f) { clearError(f.id); });
-
-      requiredFields.forEach(function (f) {
-        var val = (document.getElementById(f.id) || {}).value.trim();
-        if (!val) { showError(f.id, f.msg); hasError = true; }
-      });
+      clearError(messageInput.id);
+      clearError('f-email');
+      clearError('f-phone');
+      var message = messageInput.value.trim();
+      if (!message) {
+        showError(messageInput.id, '请补充工况、数量或样品需求 / Enter operating conditions, quantity or sample needs');
+        hasError = true;
+      }
 
       var emailVal = (document.getElementById('f-email') || {}).value.trim();
       if (emailVal && !validateEmail(emailVal)) {
@@ -2006,46 +1885,39 @@
       // Build mailto
       var name    = (document.getElementById('f-name') || {}).value.trim();
       var company = (document.getElementById('f-company') || {}).value.trim();
-      var phone   = (document.getElementById('f-phone') || {}).value.trim();
-      var email   = (document.getElementById('f-email') || {}).value.trim();
       var product = (document.getElementById('f-product') || {}).value.trim();
-      var qtype   = (document.getElementById('f-qtype') || {}).value;
-      var message = (document.getElementById('f-message') || {}).value.trim();
+      var qtype   = document.getElementById('f-qtype').value;
+      var topic   = document.getElementById('f-topic').value.trim();
 
       var subject = encodeURIComponent(
-        '[Firecomms China] ' + name + ' ' + (qtype ? '[' + qtype + ']' : '')
+        '[Firecomms China] ' + ([product, topic || qtype, name].filter(Boolean).join(' · ') || 'Inquiry')
       );
 
       var body = [
-        '姓名 / Name: ' + name,
-        '公司 / Company: ' + company,
-        '电话 / Phone: ' + (phone || 'N/A'),
-        '邮箱 / Email: ' + email,
-        '需求类型 / Query Type: ' + (qtype || 'N/A'),
-        product ? '产品型号 / Product: ' + product : '',
-        '',
-        '留言 / Message:',
-        message
-      ].join('\n');
+        name && '姓名 / Name: ' + name,
+        company && '公司 / Company: ' + company,
+        phoneVal && '电话 / Phone: ' + phoneVal,
+        emailVal && '邮箱 / Email: ' + emailVal,
+        qtype && '需求类型 / Query Type: ' + qtype,
+        product && '产品型号 / Product: ' + product,
+        topic && '咨询事项 / Topic: ' + topic,
+        '留言 / Message:\n' + message
+      ].filter(Boolean).join('\n');
 
       var mailtoLink = 'mailto:firecomms@simacity.com.cn?subject=' + subject + '&body=' + encodeURIComponent(body);
-      window.location.href = mailtoLink;
-
-      // Show success
       var success = document.getElementById('form-success');
       if (success) {
         success.classList.add('show');
-        form.reset();
         setTimeout(function () { success.classList.remove('show'); }, 6000);
       }
+      window.location.href = mailtoLink;
     });
 
     // Live clear errors
-    requiredFields.forEach(function (f) {
-      var el = document.getElementById(f.id);
-      if (el) el.addEventListener('input', function () { clearError(f.id); });
-    });
+    messageInput.addEventListener('input', function () { clearError(messageInput.id); });
 
+    var emailEl = document.getElementById('f-email');
+    emailEl.addEventListener('input', function () { clearError('f-email'); });
     var phoneEl = document.getElementById('f-phone');
     if (phoneEl) phoneEl.addEventListener('input', function () { clearError('f-phone'); });
   }
@@ -2232,6 +2104,21 @@
     var emptyEl    = document.getElementById('cross-ref-empty');
 
     if (!searchInput || !rows.length) return;
+
+    var isZh = !/^\/en(?:\/|$)/.test(window.location.pathname);
+    rows.forEach(function (row) {
+      var original = row.querySelector('.avago-code').textContent.trim();
+      var candidateCode = row.querySelector('.fc-code');
+      var candidate = candidateCode.textContent.trim();
+      var detailsLink = candidateCode.closest('a');
+      if (detailsLink && findProduct(candidate)) detailsLink.href = modelPageHref(isZh, candidate);
+      var ask = document.createElement('a');
+      ask.className = 'btn btn-outline btn-xs';
+      ask.href = contactHref(isZh, [original, candidate], isZh ? '替代核对：引脚、极性与链路条件' : 'Replacement review: pinout, polarity and link conditions');
+      ask.textContent = isZh ? '请芯聚核对这组型号' : 'Ask SIMACITY to check this pair';
+      ask.setAttribute('aria-label', ask.textContent + ' (' + original + ' / ' + candidate + ')');
+      row.insertCell().appendChild(ask);
+    });
 
     function doFilter() {
       var query    = searchInput.value.trim().toLowerCase();

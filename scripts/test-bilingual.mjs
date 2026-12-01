@@ -41,6 +41,34 @@ for(const script of ['main.js','assets/js/main.js']) {
 }
 console.log('通过：英文文章栏目及文章页语言切换。');
 
+for (const file of ['main.js', 'assets/js/main.js']) {
+ const source = fs.readFileSync(file,'utf8').replace(/\}\)\(\);\s*$/, 'initContactForm();\n})();');
+ const handlers = {};
+ const classList = { add() {}, remove() {} };
+ const fields = Object.fromEntries(['name','company','phone','email','product','topic','message','qtype'].map(key => {
+  const id = 'f-' + key;
+  return [id, { id, value: '', maxLength: 300, classList, addEventListener() {}, set defaultValue(value) { this.value = value; } }];
+ }));
+ fields['contact-form-inner'] = { addEventListener(type, callback) { handlers[type] = callback; } };
+ const search = new URLSearchParams({model:'HFBR-1522Z / FT05MHNR', topic:'替代核对：引脚、极性与链路条件'});
+ const window = { location: { search: '?' + search } };
+ vm.runInNewContext(source, {window, URLSearchParams, document: {
+  addEventListener() {},
+  getElementById: id => fields[id]
+ }});
+ assert.equal(fields['f-product'].value, 'HFBR-1522Z / FT05MHNR');
+ assert.equal(fields['f-topic'].value, '替代核对：引脚、极性与链路条件');
+ fields['f-product'].value = 'HFBR-1521Z / FT05MHNR';
+ fields['f-topic'].value = '样品与极性 & PHY';
+ fields['f-message'].value = '10 m POF，需 2 个样品';
+ handlers.submit({ preventDefault() {} });
+ const mail = new URL(window.location.href);
+ assert.equal(mail.pathname, 'firecomms@simacity.com.cn');
+ assert.match(mail.searchParams.get('subject'), /HFBR-1521Z \/ FT05MHNR · 样品与极性 & PHY/);
+ assert.match(mail.searchParams.get('body'), /10 m POF，需 2 个样品/);
+}
+console.log('通过：替代型号和咨询事项自动带入，可编辑，邮件草稿使用修改后的值。');
+
 // Audit navigation groups across static pages and generated article pages.
 const {parseDocument}=await import('htmlparser2');
 const dom=await import('domutils');
@@ -101,3 +129,20 @@ for(const file of ['main.js','assets/js/main.js']){
 assert(fs.readFileSync('dist/assets/pdf/fr50dxxr-rev-p1.pdf').subarray(0,4).equals(Buffer.from('%PDF')));
 for(const lang of ['','en/'])assert(fs.readFileSync('dist/'+lang+'products.html','utf8').includes('model=FR50DxxR'));
 console.log('通过：FR50DxxR独立产品、6个订购型号、24次双语详情渲染、PDF入口、原M系列资料保留。');
+
+const { default: catalog } = await import('../assets/js/main.js');
+for (const [id, file] of [['FB01GKAR','fb01gkar.pdf'], ['FB2M5PVR','fb2m5pvr.pdf']]) {
+ const pdf = '/assets/pdf/' + file;
+ assert.equal(catalog.datasheetPath(catalog.findProduct(id), id), pdf);
+ assert.equal(fs.readFileSync('dist' + pdf).subarray(0,4).toString(), '%PDF');
+ for (const lang of ['','en/']) assert(fs.readFileSync('dist/' + lang + 'products.html','utf8').includes('model=' + id));
+}
+for (const id of ['FB1M2KPR','FB1M2LPR','FB2M5KPR','FB2M5LPR']) {
+ assert.equal(catalog.datasheetPath(catalog.findProduct(id), id), '');
+ const pdf = id.toLowerCase() + '.pdf';
+ assert(!fs.existsSync('dist/' + pdf));
+ assert(!fs.existsSync('dist/assets/pdf/' + pdf));
+}
+assert.equal(catalog.findProduct('FB00AKAR').rateText, 'DC–125 MBd');
+assert.equal(catalog.datasheetPath(catalog.findProduct('FR10MHIR'), 'FR10MHIR'), '');
+console.log('通过：两份规格书归入实际料号，四个错挂路径已移除，旧候选料号不显示不匹配的 PDF。');
