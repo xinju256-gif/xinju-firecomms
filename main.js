@@ -1023,7 +1023,6 @@
     initFooterYear();
     initFloatingContact();
     initActiveNav();
-    initNewsModal();
     initCrossRef();
   });
 
@@ -2025,45 +2024,6 @@
         if (parent) parent.classList.add('active');
         link.classList.add('active');
       }
-    });
-  }
-
-  /* =============================================================
-     13b. NEWS MODAL (About page)
-     ============================================================= */
-  function initNewsModal() {
-    var triggers = document.querySelectorAll('[data-news]');
-    var modal = document.getElementById('news-modal');
-    if (!triggers.length || !modal) return;
-    var body = modal.querySelector('.news-modal-body');
-    var closeBtn = modal.querySelector('.news-modal-close');
-    var overlay = modal.querySelector('.news-modal-overlay');
-
-    function openModal(id) {
-      var src = document.getElementById('news-detail-' + id);
-      if (!src || !body) return;
-      body.innerHTML = src.innerHTML;
-      modal.classList.add('show');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeModal() {
-      modal.classList.remove('show');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (body) body.innerHTML = '';
-    }
-
-    triggers.forEach(function (t) {
-      t.addEventListener('click', function (e) {
-        e.preventDefault();
-        openModal(t.getAttribute('data-news'));
-      });
-    });
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
-    if (overlay) overlay.addEventListener('click', closeModal);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
     });
   }
 

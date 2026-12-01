@@ -18,3 +18,5 @@
  .header-main .brand-text .name-cn{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 }
 @media(max-width:480px){.header-main .brand-text .name-cn{font-size:11px!important}.header-main .brand-text .name-en{font-size:9px!important}.header-main .brand-logo{height:24px!important}.header-main .brand-divider{display:none}.header-main .brand{gap:8px!important}}
+.mobile-menu .mobile-about-links a{padding-inline-start:24px}
+.header-main .nav-item:focus-within > .nav-dropdown{display:block}

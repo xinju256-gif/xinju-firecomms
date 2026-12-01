@@ -50,10 +50,11 @@ function enhanceHeader(html) {
  const label=english?'Technical Articles':'技术文章';
  const url=english?'/en/articles/':'/articles/';
  const newsroom=english?'/en/news/':'/news/';
- const newsLabel=english?'News':'原厂动态';
- html=html.replace(/<li class="nav-item"><a class="nav-link" href="(?:\/en)?\/articles\/">[^<]*<\/a><\/li>/g,'');
- html=html.replace(/(<ul class="nav-list">)/,`$1<li class="nav-item"><a class="nav-link" href="${url}">${label}</a></li><li class="nav-item"><a class="nav-link" href="${newsroom}">${newsLabel}</a></li>`);
- html=html.replace(/(<div class="mobile-menu"[^]*?)(<a href="index.html")/,`$1<a href="${url}">${label}</a><a href="${newsroom}">${newsLabel}</a>$2`);
+ const newsLabel=english?'News &amp; Events':'新闻动态';
+ const links=`<a href="${url}">${label}</a><a href="${newsroom}">${newsLabel}</a>`;
+ html=html.replace(/<li class="nav-item"><a class="nav-link" href="(?:\/en)?\/(?:articles|news)\/">[^<]*<\/a><\/li>/g,'');
+ html=html.replace(/<a href="about\.html#news"[^>]*>[^<]*<\/a>/,links);
+ html=html.replace(/(<div class="mobile-menu"[\s\S]*?<a href="about\.html"[^>]*>[^<]*<\/a>)/,`$1<div class="mobile-about-links">${links}</div>`);
  return html;
 }
 function sharedHeader(english,alternate) {
@@ -164,11 +165,11 @@ const newsUrls = [];
 for (const english of [false, true]) {
  const prefix = english ? '/en/news/' : '/news/';
  const alternate = english ? '/news/' : '/en/news/';
- const heading = english ? 'Firecomms News and Events' : 'Firecomms 原厂动态';
+ const heading = english ? 'News & Events' : '新闻动态';
  const description = english ? 'Firecomms announcements, trade events and technical updates.' : 'Firecomms 飞尔康发布的展会、产品和技术动态。';
  const cards = news.map(post => `<article class="article-title-row"><h2><a href="${prefix}${post.slug}/">${escape(english ? post.titleEn : post.title)}</a></h2><time datetime="${post.date}">${post.date}</time></article>`).join('');
  write(prefix.slice(1) + 'index.html', page(heading, description, prefix,
-  `<section class="article-hero"><div class="wrap"><h1>${heading}</h1><p>${description}</p></div></section><section class="wrap listing"><div class="article-title-list">${cards}</div></section>`,
+  `<section class="article-hero"><div class="wrap"><h1>${escape(heading)}</h1><p>${description}</p></div></section><section class="wrap listing"><div class="article-title-list">${cards}</div></section>`,
   '', english, alternate));
  newsUrls.push(prefix);
  for (const post of news) {
@@ -178,7 +179,7 @@ for (const english of [false, true]) {
   const products = (post.models || []).map(model => `<li><a href="${catalog.modelPageHref(!english, model)}">${escape(model)}</a></li>`).join('');
   const related = products ? `<ul class="related-models">${products}</ul>` : '';
   write(url.slice(1) + 'index.html', page(title, summary, url,
-   `<div class="wrap detail"><a class="back" href="${prefix}">${english ? 'Back to news' : '返回原厂动态'}</a><article class="paper"><time datetime="${post.date}">${post.date}</time><h1>${escape(title)}</h1><p>${escape(summary)}</p>${related}<p><a class="button" href="${escape(post.source)}">${english ? 'Read the original at Firecomms' : '阅读 Firecomms 原文'}</a></p></article></div>`,
+   `<div class="wrap detail"><a class="back" href="${prefix}">${english ? 'Back to news' : '返回新闻动态'}</a><article class="paper"><time datetime="${post.date}">${post.date}</time><h1>${escape(title)}</h1><p>${escape(summary)}</p>${related}<p><a class="button" href="${escape(post.source)}">${english ? 'Read the original at Firecomms' : '阅读 Firecomms 原文'}</a></p></article></div>`,
    '', english, alternate + post.slug + '/'));
   newsUrls.push(url);
  }
@@ -188,6 +189,15 @@ for (const english of [false, true]) {
 for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.readdirSync(path.join(out,'en')).filter(f=>f.endsWith('.html')).map(f=>'en/'+f)]) {
  const file=path.join(out,name);let html=fs.readFileSync(file,'utf8');
  html=enhanceHeader(html);
+ if (name === 'about.html' || name === 'en/about.html') {
+  const english = name.startsWith('en/');
+  const newsPrefix = english ? '/en/news/' : '/news/';
+  const recentArticles = (english ? enArticles : articles).slice(0, 3);
+  html = html.replace('<!-- recent-articles -->', recentArticles.map(article =>
+   `<li><a href="${article.url}">${escape(article.title)}</a></li>`).join(''));
+  html = html.replace('<!-- recent-news -->', news.slice(0, 3).map(post =>
+   `<li><a href="${newsPrefix}${post.slug}/">${escape(english ? post.titleEn : post.title)}</a></li>`).join(''));
+ }
  if (name === 'solutions.html' || name === 'en/solutions.html') html=enhanceSolutions(html, name.startsWith('en/'));
  html=html.replace('</head>','<link rel="stylesheet" href="/site-nav-fix.css"></head>');
  fs.writeFileSync(file,html);

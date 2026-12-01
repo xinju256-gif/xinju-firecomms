@@ -93,6 +93,21 @@ function isNavigation(node){for(let p=node;p;p=p.parent)if(p.type==='tag'&&(p.na
 let audited=0;
 for(const file of walkHtml('dist')){
  const doc=parseDocument(fs.readFileSync(file,'utf8'));
+ const nav=dom.findOne(n=>n.name==='ul'&&/\bnav-list\b/.test(n.attribs.class||''), doc.children);
+ if (nav) {
+  const locale = file.startsWith('dist/en/') ? '/en' : '';
+  const archives = [locale + '/articles/', locale + '/news/'];
+  const about = nav.children.find(item => item.name === 'li' && item.children.some(node =>
+   node.name === 'a' && /(?:^|\/)about\.html$/.test(node.attribs.href || '')));
+  assert(about, file + ': missing About navigation group');
+  for (const href of archives) {
+   assert.equal(dom.findAll(n=>n.name==='a'&&n.attribs.href===href, nav.children).length, 1, file);
+   assert(dom.findOne(n=>n.name==='a'&&n.attribs.href===href, about.children), file);
+  }
+  const mobile = dom.findOne(n=>/\bmobile-about-links\b/.test(n.attribs?.class||''), doc.children);
+  assert(mobile, file + ': missing About links in mobile navigation');
+  assert.deepEqual(dom.findAll(n=>n.name==='a', mobile.children).map(n=>n.attribs.href), archives, file);
+ }
  for(const group of dom.findAll(n=>n.type==='tag'&&(n.name==='ul'||/\b(nav-dropdown|mobile-menu)\b/.test(n.attribs.class||''))&&isNavigation(n),doc.children)){
   const seen=new Set();for(const item of group.children.filter(n=>n.type==='tag')){
    const links=item.name==='a'?[item]:dom.findAll(n=>n.type==='tag'&&n.name==='a',item.children||[]);
@@ -181,6 +196,14 @@ for (const record of importedCatalog) {
 assert(officialNews.length >= 12);
 for (const lang of ['', 'en/']) {
  const archive = fs.readFileSync('dist/' + lang + 'news/index.html','utf8');
+ const about = parseDocument(fs.readFileSync('dist/' + lang + 'about.html','utf8'));
+ assert(!dom.findOne(n=>n.attribs?.id==='news-modal',about.children));
+ for (const id of ['articles','news']) {
+  const section = dom.findOne(n=>n.name==='section'&&n.attribs.id===id, about.children);
+  const links = dom.findAll(n=>n.name==='a', section.children);
+  assert(links.length > 1);
+  assert.equal(links.at(-1).attribs.href, '/' + lang + id + '/');
+ }
  for (const item of officialNews) {
   assert(archive.includes('/' + lang + 'news/' + item.slug + '/'));
   assert(fs.readFileSync('dist/' + lang + 'news/' + item.slug + '/index.html','utf8').includes(item.source));

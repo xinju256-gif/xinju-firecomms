@@ -2,3 +2,9 @@
 .detail-spec-conditions{color:var(--text-body);font-size:.88rem;margin-bottom:16px}
 .application-inquiry p{margin-bottom:8px}
 .application-inquiry p a{color:var(--royal);text-decoration:underline}
+.about-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-block:48px}
+.about-resources section{scroll-margin-top:calc(var(--nav-h) + 32px);padding:24px;border:1px solid var(--border);border-radius:8px;background:var(--off-white)}
+.about-resources ul{margin:16px 0 20px;padding:0;list-style:none}
+.about-resources li{padding:10px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.about-resources li a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.about-resources{grid-template-columns:1fr;gap:16px}}
