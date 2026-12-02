@@ -25,14 +25,14 @@ try {
  assert.equal(inquiry.hash, '#contact-form');
  assert.equal(inquiry.searchParams.get('model'), 'FB2M5KVR');
  assert.equal(inquiry.searchParams.get('topic'), 'FB2M5KVR 测试 <script>');
- assert(detail.includes('href="/product-detail.html?model=FB2M5KVR"'));
+ assert(detail.includes('href="/models/fb2m5kvr/"'));
  assert(detail.includes('href="/assets/pdf/fb2m5kvr.pdf"'));
  assert(!fs.existsSync('dist/content'));
  assert(fs.existsSync('dist/admin/config.yml'));assert(fs.existsSync('dist/assets/css/style.css'));
  assert(fs.readFileSync('dist/index.html','utf8').includes('href="/articles/"'));
  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(url));
  for (const prefix of ['', '/en']) {
-  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(`<loc>https://firecomms-cn.com${prefix}/product-detail.html?model=FB1M2KPR</loc>`));
+  assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(`<loc>https://firecomms-cn.com${prefix}/models/fb1m2kpr/</loc>`));
  }
  const englishList=fs.readFileSync('dist/en/articles/index.html','utf8');
  assert(englishList.includes('FB2M5KVR selection guide'));

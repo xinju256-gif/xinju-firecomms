@@ -937,7 +937,7 @@
     var family = manufacturerLabels[record.family] || ['accessory', '光纤配件'];
     var id = record.id;
     var existing = PRODUCT_DATA.find(function (product) { return product.id === id; });
-    var rateText = record.rate || '';
+    var rateText = record.datasheetFacts?.rate || (record.id === 'FB2M5PRR' ? '10/100/250 Mbps' : record.rate) || '';
     var speeds = Array.from(rateText.matchAll(/(\d+(?:\.\d+)?)/g), function (match) { return Number(match[1]); });
     if (rateText === 'GigE') speeds = [1000];
     if (existing && speeds.length) existing.rates = [...new Set([existing.rate, ...speeds])];
@@ -959,8 +959,8 @@
     product.series = family[0];
     product.manufacturerCategory = family[1];
     product.manufacturerCategoryEn = family[2] || escHtml(record.family);
-    product.polarity = escHtml(record.polarity);
-    product.orientation = escHtml(record.orientation);
+    product.polarity = escHtml(record.datasheetFacts?.polarity);
+    product.orientation = escHtml(record.datasheetFacts?.orientation);
     product.guide = record.guide;
     if (record.desc) product.descEn = escHtml(record.desc);
     if (record.pdf && !datasheetPath(product, id)) product.datasheet = record.pdf;
@@ -993,8 +993,16 @@
     return /^https:\/\//.test(product.datasheet) ? product.datasheet : '/' + product.datasheet.replace(/^\//, '');
   }
 
+  var modelIds = [...new Set(PRODUCT_DATA.flatMap(function (product) {
+    return [product.id].concat(product.datasheetModels || [], productSkus(product.id));
+  }))];
+  var modelKeys = new Set(modelIds.map(function (id) { return id.toUpperCase(); }));
+
   function modelPageHref(isZh, model) {
-    return (isZh ? '/' : '/en/') + 'product-detail.html?model=' + encodeURIComponent(model);
+    var prefix = isZh ? '/' : '/en/';
+    return modelKeys.has(model.toUpperCase())
+      ? prefix + 'models/' + encodeURIComponent(model.toLowerCase()) + '/'
+      : prefix + 'product-detail.html?model=' + encodeURIComponent(model);
   }
 
   function contactHref(isZh, models, topic) {
@@ -1004,7 +1012,7 @@
   }
 
   function modelCategory(product, isZh) {
-    if (product.manufacturerCategory) return isZh ? product.manufacturerCategory : product.manufacturerCategoryEn;
+    if (product.manufacturerCategory && product.series !== 'obsolete' && product.id !== 'FB00AKAR') return isZh ? product.manufacturerCategory : product.manufacturerCategoryEn;
     if (product.series === 'kit') return isZh ? '评估套件' : 'Evaluation Kit';
     if (/^FT/.test(product.id)) return isZh ? 'RedLink® 光纤发射器' : 'RedLink® Fiber Optic Transmitter';
     if (/^FR/.test(product.id)) return isZh ? 'RedLink® 光纤接收器' : 'RedLink® Fiber Optic Receiver';
@@ -1018,7 +1026,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { products: PRODUCT_DATA, productSkus, findProduct, modelPageHref, contactHref, datasheetPath };
+    module.exports = { products: PRODUCT_DATA, productSkus, findProduct, modelIds, modelPageHref, modelCategory, contactHref, datasheetPath };
     return;
   }
 
@@ -1174,7 +1182,7 @@
           var href = this.getAttribute('href') || '';
           targetLang = /(^|\/)en\//.test(href) || /english/i.test(this.textContent) ? 'en' : 'zh';
         }
-        if (/\/(?:articles|news)(?:\/|$)/.test(window.location.pathname)) {
+        if (/\/(?:articles|news|models)(?:\/|$)/.test(window.location.pathname)) {
           var alternate = document.querySelector('link[rel="alternate"][hreflang="' + (targetLang === 'en' ? 'en' : 'zh-CN') + '"]');
           window.location.href = alternate ? alternate.getAttribute('href').replace(/^https:\/\/firecomms-cn\.com(?=\/)/, '') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
           return;

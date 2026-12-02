@@ -1,0 +1,456 @@
+{
+  "FB01GKAR": {
+    "intro": "FB01GKAR 是用于点对点塑料光纤以太网的免插头光收发器，需与 KDPOF KD1053 PHY 配合。",
+    "introEn": "FB01GKAR is a plugless optical transceiver for point-to-point Ethernet over POF with a KDPOF KD1053 PHY.",
+    "reach": "步进型 POF，1 Gbps 时 40 m，100 Mbps 时 100 m。",
+    "reachEn": "Step-index POF: 40 m at 1 Gbps or 100 m at 100 Mbps.",
+    "compare": [
+      "FB00AKAR",
+      "FY-ENC-KSU"
+    ],
+    "rate": "1 Gbps / 100 Mbps",
+    "optical": "OptoLock® · 2.2 mm jacketed POF"
+  },
+  "FB00AKAR": {
+    "intro": "FB00AKAR 用于模拟光传感。它由 650 nm RCLED 发射端和独立低电容光电二极管接收端组成。",
+    "introEn": "FB00AKAR is for analog optical sensing. It has a 650 nm RCLED transmitter and a separate low-capacitance photodiode receiver.",
+    "reach": "",
+    "reachEn": "",
+    "compare": [
+      "FB01GKAR",
+      "FT1M2HAR"
+    ],
+    "rate": "DC–125 MBd",
+    "optical": "OptoLock® · 2.2 mm jacketed POF"
+  },
+  "FB1M2KPR": {
+    "intro": "FB1M2KPR 是原厂已停产的 OptoLock® Fast Ethernet 收发器，采用裸塑料光纤端接。适合核对既有设备的料号或备件。",
+    "introEn": "FB1M2KPR is a discontinued OptoLock® Fast Ethernet transceiver for bare POF termination. Use this page to identify existing hardware or service parts.",
+    "reach": "步进型 POF 50 m，按原厂应用条件核对。",
+    "reachEn": "50 m over step-index POF under the datasheet application conditions.",
+    "compare": [
+      "FB1M2LPR",
+      "FB2M5KVR"
+    ],
+    "rate": "100BASE-FX",
+    "optical": "OptoLock® · POF"
+  },
+  "FB1M2LPR": {
+    "intro": "FB1M2LPR 是原厂已停产的 LC Fast Ethernet 收发器，原厂规格书列出 POF 和 PCS 两种介质。",
+    "introEn": "FB1M2LPR is a discontinued LC Fast Ethernet transceiver. Its datasheet lists both POF and PCS media.",
+    "reach": "50 m 步进型 POF 或 100 m PCS，按原厂表 2 的应用条件核对。",
+    "reachEn": "50 m step-index POF or 100 m PCS, under the application conditions in Table 2.",
+    "compare": [
+      "FB1M2KPR",
+      "FB2M5LVR"
+    ],
+    "rate": "100BASE-FX",
+    "optical": "LC · POF / PCS"
+  },
+  "FB2M5KVR": {
+    "intro": "此 OptoLock® 型号面向工业和机器人光链路，接收端提供信号检测输出。",
+    "introEn": "This OptoLock® device targets industrial and robotic links and provides a receive signal-detect output.",
+    "reach": "250 Mbps 时，0.5 NA 步进型 POF 典型参考 50 m，实际距离随安装条件变化。",
+    "reachEn": "50 m over 0.5 NA step-index POF at 250 Mbps, subject to installation conditions.",
+    "compare": [
+      "FB2M5KRR",
+      "FB2M5LVR"
+    ],
+    "optical": "OptoLock®",
+    "diagnostic": "Signal Detect"
+  },
+  "FB2M5KRR": {
+    "intro": "此 OptoLock® 型号提供 RSSI 输出，适用于需要监测接收光信号强度的链路。",
+    "introEn": "This OptoLock® device provides RSSI for links that need receive optical signal monitoring.",
+    "reach": "250 Mbps 时，步进型 POF 参考 50 m，按原厂安装条件核对。",
+    "reachEn": "50 m over step-index POF at 250 Mbps, under the manufacturer’s installation conditions.",
+    "compare": [
+      "FB2M5KVR",
+      "FB2M5LRR"
+    ],
+    "optical": "OptoLock®",
+    "diagnostic": "RSSI"
+  },
+  "FB2M5LVR": {
+    "intro": "此 LC 收发器提供信号检测，适用于需要插头锁定的点对点 POF 连接。",
+    "introEn": "This LC transceiver provides signal detect for point-to-point POF links that need plug retention.",
+    "reach": "原厂列出 250 Mbps 下 50 m，以及点对点 125 Mbps 以太网条件下 80 m。",
+    "reachEn": "The datasheet lists 50 m at 250 Mbps and 80 m for the 125 Mbps point-to-point Ethernet case.",
+    "compare": [
+      "FB2M5LRR",
+      "FB2M5KVR"
+    ],
+    "optical": "LC",
+    "diagnostic": "Signal Detect"
+  },
+  "FB2M5LRR": {
+    "intro": "此 LC 收发器提供 RSSI 输出，便于在具备 LC 端接的工业链路上监测接收信号强度。",
+    "introEn": "This LC transceiver provides RSSI to monitor receive signal strength on industrial links with LC termination.",
+    "reach": "250 Mbps 时，步进型 POF 参考 50 m，距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF at 250 Mbps, depending on installation conditions.",
+    "compare": [
+      "FB2M5LVR",
+      "FB2M5KRR"
+    ],
+    "optical": "LC",
+    "diagnostic": "RSSI"
+  },
+  "FB2M5PVR": {
+    "intro": "这款双工 RedLink® 收发器为工业 POF 链路提供接收信号检测，用于判断光信号是否达到检测条件。",
+    "introEn": "This duplex RedLink® transceiver provides receive signal detect for industrial POF links.",
+    "reach": "步进型 POF，250 Mbps 时参考 50 m，100 Mbps 时参考 80 m。",
+    "reachEn": "Step-index POF: 50 m at 250 Mbps or 80 m at 100 Mbps.",
+    "compare": [
+      "FB2M5PRR"
+    ],
+    "optical": "Duplex RedLink®",
+    "diagnostic": "Signal Detect",
+    "rate": "10/100/250 Mbps"
+  },
+  "FB2M5PRR": {
+    "intro": "这款双工 RedLink® 收发器提供 RSSI，可用于监测接收光信号的平均强度。",
+    "introEn": "This duplex RedLink® transceiver provides RSSI for monitoring the average receive optical signal strength.",
+    "reach": "步进型 POF，250 Mbps 时参考 50 m，100 Mbps 时参考 80 m。",
+    "reachEn": "Step-index POF: 50 m at 250 Mbps or 80 m at 100 Mbps.",
+    "compare": [
+      "FB2M5PVR"
+    ],
+    "optical": "Duplex RedLink®",
+    "diagnostic": "RSSI",
+    "rate": "10/100/250 Mbps"
+  },
+  "FE50MKIR": {
+    "intro": "双工 OptoLock® POF 光收发器。发射端非反相，接收端反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex OptoLock® POF transceiver with non-inverting transmit and inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MKNR"
+    ],
+    "optical": "OptoLock®",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Inverting Rx"
+  },
+  "FE50MKNR": {
+    "intro": "双工 OptoLock® POF 光收发器。发射端非反相，接收端非反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex OptoLock® POF transceiver with non-inverting transmit and non-inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MKIR"
+    ],
+    "optical": "OptoLock®",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Non-inverting Rx"
+  },
+  "FE50MLIR": {
+    "intro": "双工 LC POF 光收发器。发射端非反相，接收端反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex LC POF transceiver with non-inverting transmit and inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MLNR"
+    ],
+    "optical": "LC",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Inverting Rx"
+  },
+  "FE50MLNR": {
+    "intro": "双工 LC POF 光收发器。发射端非反相，接收端非反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex LC POF transceiver with non-inverting transmit and non-inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MLIR"
+    ],
+    "optical": "LC",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Non-inverting Rx"
+  },
+  "FE50MSIR": {
+    "intro": "双工 SMI POF 光收发器。发射端非反相，接收端反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex SMI POF transceiver with non-inverting transmit and inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MSNR"
+    ],
+    "optical": "SMI",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Inverting Rx"
+  },
+  "FE50MSNR": {
+    "intro": "双工 SMI POF 光收发器。发射端非反相，接收端非反相，应按主控的接收逻辑选择。",
+    "introEn": "Duplex SMI POF transceiver with non-inverting transmit and non-inverting receive logic. Choose it to match the host’s receive logic.",
+    "reach": "步进型 POF 参考 50 m，实际距离取决于安装条件。",
+    "reachEn": "50 m over step-index POF under the manufacturer’s stated installation conditions.",
+    "compare": [
+      "FE50MSIR"
+    ],
+    "optical": "SMI",
+    "rate": "DC–50 MBd",
+    "voltage": "3.3 V / 5 V",
+    "polarity": "Non-inverting Rx"
+  },
+  "FY-ENC-KSU": {
+    "intro": "这是单路电口与单路 POF 光口之间的百兆以太网媒体转换器，用于现有铜缆网络接入 POF。",
+    "introEn": "This Fast Ethernet media converter bridges one copper Ethernet port and one POF port.",
+    "reach": "原厂列出 POF 链路最长 80 m，需核对实际光纤与安装条件。",
+    "reachEn": "Manufacturer reference: up to 80 m over POF, subject to fiber and installation conditions.",
+    "compare": [
+      "FY-ES3-KSU"
+    ],
+    "rate": "100 Mbps",
+    "optical": "1 × OptoLock® + 1 × RJ45"
+  },
+  "FY-ES3-KSU": {
+    "intro": "这款非网管型四口 POF 交换机提供三路光口和一路 RJ45 电口，可用于百兆以太网的多支路接入。",
+    "introEn": "This unmanaged four-port POF switch serves multiple Fast Ethernet branches through three optical ports and one RJ45 copper port.",
+    "reach": "原厂给出 POF 链路最长 80 m 的参考条件。",
+    "reachEn": "The manufacturer lists up to 80 m of POF reach under its stated conditions.",
+    "compare": [
+      "FY-ENC-KSU"
+    ],
+    "rate": "100 Mbps",
+    "optical": "3 × OptoLock® + 1 × RJ45"
+  },
+  "FT50MHNR": {
+    "intro": "这款 RedLink® 光发射器采用水平封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a horizontal package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MHIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Non-Inverting"
+  },
+  "FT50MHIR": {
+    "intro": "这款 RedLink® 光发射器采用水平封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a horizontal package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MHNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Inverting"
+  },
+  "FT50MVNR": {
+    "intro": "这款 RedLink® 光发射器采用垂直封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a vertical package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MVIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Non-Inverting"
+  },
+  "FT50MVIR": {
+    "intro": "这款 RedLink® 光发射器采用垂直封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a vertical package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MVNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Inverting"
+  },
+  "FT50MWNR": {
+    "intro": "这款 RedLink® 光发射器采用30° 倾斜封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a 30° tilted package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MWIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Non-Inverting"
+  },
+  "FT50MWIR": {
+    "intro": "这款 RedLink® 光发射器采用30° 倾斜封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 发射器 has a 30° tilted package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 100 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 100 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FT50MWNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Inverting"
+  },
+  "FR50MHNR": {
+    "intro": "这款 RedLink® 光接收器采用水平封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a horizontal package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MHIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Non-Inverting"
+  },
+  "FR50MHIR": {
+    "intro": "这款 RedLink® 光接收器采用水平封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a horizontal package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MHNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Inverting"
+  },
+  "FR50MVNR": {
+    "intro": "这款 RedLink® 光接收器采用垂直封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a vertical package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MVIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Non-Inverting"
+  },
+  "FR50MVIR": {
+    "intro": "这款 RedLink® 光接收器采用垂直封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a vertical package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MVNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Inverting"
+  },
+  "FR50MWNR": {
+    "intro": "这款 RedLink® 光接收器采用30° 倾斜封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a 30° tilted package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MWIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Non-Inverting"
+  },
+  "FR50MWIR": {
+    "intro": "这款 RedLink® 光接收器采用30° 倾斜封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a 30° tilted package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂在相应条件下列出 50 m 步进型 POF 和 300 m 的 200 µm PCS。",
+    "reachEn": "Reference: 50 m step-index POF and 300 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50MWNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Inverting"
+  },
+  "FR50DHNR": {
+    "intro": "这款 RedLink® 光接收器采用水平封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a horizontal package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DHIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Non-Inverting"
+  },
+  "FR50DHIR": {
+    "intro": "这款 RedLink® 光接收器采用水平封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a horizontal package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DHNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Horizontal",
+    "polarity": "Inverting"
+  },
+  "FR50DVNR": {
+    "intro": "这款 RedLink® 光接收器采用垂直封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a vertical package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DVIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Non-Inverting"
+  },
+  "FR50DVIR": {
+    "intro": "这款 RedLink® 光接收器采用垂直封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a vertical package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DVNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Vertical",
+    "polarity": "Inverting"
+  },
+  "FR50DWNR": {
+    "intro": "这款 RedLink® 光接收器采用30° 倾斜封装，逻辑为非反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a 30° tilted package and non-inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DWIR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Non-Inverting"
+  },
+  "FR50DWIR": {
+    "intro": "这款 RedLink® 光接收器采用30° 倾斜封装，逻辑为反相，适用于须核对板位和信号极性的 DC–50 MBd 链路。",
+    "introEn": "This RedLink® optical 接收器 has a 30° tilted package and inverting logic for DC–50 MBd links where footprint and polarity matter.",
+    "reach": "原厂 Rev P1在相应条件下列出 50 m 步进型 POF 和 120 m 的 200 µm PCS。",
+    "reachEn": "Reference in Rev P1: 50 m step-index POF and 120 m of 200 µm PCS at the stated conditions.",
+    "compare": [
+      "FR50DWNR"
+    ],
+    "optical": "RedLink®",
+    "rate": "DC–50 MBd",
+    "orientation": "Tilted",
+    "polarity": "Inverting"
+  }
+}

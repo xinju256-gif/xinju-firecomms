@@ -1108,7 +1108,7 @@
           var href = this.getAttribute('href') || '';
           targetLang = /(^|\/)en\//.test(href) || /english/i.test(this.textContent) ? 'en' : 'zh';
         }
-        if (/\/(?:articles|news)(?:\/|$)/.test(window.location.pathname)) {
+        if (/\/(?:articles|news|models)(?:\/|$)/.test(window.location.pathname)) {
           var alternate = document.querySelector('link[rel="alternate"][hreflang="' + (targetLang === 'en' ? 'en' : 'zh-CN') + '"]');
           window.location.href = alternate ? alternate.getAttribute('href').replace(/^https:\/\/firecomms-cn\.com(?=\/)/, '') : (targetLang === 'en' ? '/en/articles/' : '/articles/');
           return;

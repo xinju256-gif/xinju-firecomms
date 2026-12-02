@@ -123,6 +123,26 @@ function covers(record, text) {
   return ids.every(id => new RegExp('(?<![A-Z0-9-])' + id.split('-').join('[ \t]*-[ \t]*') + '(?![A-Z0-9-])').test(normalized));
 }
 
+function orderingFacts(record, text) {
+  if (!/^F[RT][A-Z0-9]+$/.test(record.id) || !text) return {};
+  const firstPage = text.split('\f')[0];
+  const lines = firstPage.split('\n');
+  const table = lines.findIndex(line => /ORDERING INFORMATION|ORDERING OPTIONS/i.test(line));
+  if (table < 0) return {};
+  const item = lines.findIndex((line, index) => index > table && new RegExp('\\b' + record.id + '\\b', 'i').test(line));
+  if (item < 0) return {};
+  const column = lines[item].toUpperCase().indexOf(record.id);
+  const cell = lines.slice(Math.max(table + 1, item - 1), item + 2)
+    .map(line => line.slice(0, column)).join(' ').replace(/\s+/g, ' ');
+  const orientation = cell.match(/\b(Horizontal|Vertical|Tilted)\b/i)?.[1];
+  const polarity = /non-\s*inverting/i.test(cell) ? 'Non-Inverting' : /\binverting\b/i.test(cell) ? 'Inverting' : '';
+  const speed = cell.match(/\b(\d+(?:\.\d+)?)\s*MBd\b/i)?.[1];
+  const range = firstPage.match(/\b(10)\s+to\s+(250)\s+MBd\b/i);
+  const rate = /^FR00A/.test(record.id) && /analog/i.test(firstPage) ? 'Analog'
+    : speed ? speed + ' MBd' : range ? range[1] + '–' + range[2] + ' MBd' : '';
+  return { ...(rate && {rate}), ...(orientation && {orientation}), ...(polarity && {polarity}) };
+}
+
 try {
   const pages = await Promise.all(categories.map(category => fetchPage('/' + category)));
   categories.forEach((category, index) => table(category, pages[index]));
@@ -136,6 +156,10 @@ try {
   for (const record of records) {
     record.documentStatus = !record.pdf ? 'not listed' : covers(record, pdfText.get(record.pdf)) ? 'verified' : 'part number unconfirmed';
     if (record.documentStatus !== 'verified') delete record.pdf;
+    else {
+      const facts = orderingFacts(record, pdfText.get(record.pdf));
+      if (Object.keys(facts).length) record.datasheetFacts = facts;
+    }
   }
   const data = '(function (products) {\n  if (typeof module === "object" && module.exports) module.exports = products;\n  else window.firecommsManufacturerCatalog = products;\n})([\n'
     + records.map(record => '  ' + JSON.stringify(record)).join(',\n') + '\n]);\n';

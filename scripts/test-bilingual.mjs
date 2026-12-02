@@ -158,7 +158,7 @@ for(const file of ['main.js','assets/js/main.js']){
  assert.equal(api.PRODUCT_DATA.find(x=>x.id==='FR50MxxR').datasheet,'assets/pdf/fr50mxxr.pdf');
 }
 assert(fs.readFileSync('dist/assets/pdf/fr50dxxr-rev-p1.pdf').subarray(0,4).equals(Buffer.from('%PDF')));
-for(const lang of ['','en/'])assert(fs.readFileSync('dist/'+lang+'products.html','utf8').includes('model=FR50DxxR'));
+for(const lang of ['','en/'])assert(fs.readFileSync('dist/'+lang+'products.html','utf8').includes('/models/fr50dxxr/'));
 console.log('通过：FR50DxxR独立产品、6个订购型号、24次双语详情渲染、PDF入口、原M系列资料保留。');
 
 const { default: catalog } = await import('../assets/js/main.js');
@@ -166,7 +166,7 @@ for (const [id, file] of [['FB01GKAR','fb01gkar.pdf'], ['FB2M5PVR','fb2m5pvr.pdf
  const pdf = '/assets/pdf/' + file;
  assert.equal(catalog.datasheetPath(catalog.findProduct(id), id), pdf);
  assert.equal(fs.readFileSync('dist' + pdf).subarray(0,4).toString(), '%PDF');
- for (const lang of ['','en/']) assert(fs.readFileSync('dist/' + lang + 'products.html','utf8').includes('model=' + id));
+ for (const lang of ['','en/']) assert(fs.readFileSync('dist/' + lang + 'products.html','utf8').includes('/models/' + id.toLowerCase() + '/'));
 }
 for (const id of ['FB1M2KPR','FB1M2LPR','FB2M5KPR','FB2M5LPR']) {
  const manufacturerPdf = catalog.datasheetPath(catalog.findProduct(id), id);
@@ -210,3 +210,39 @@ for (const lang of ['', 'en/']) {
  }
 }
 console.log('通过：原厂目录各料号独立解析，中英文动态列表、详情及来源链接。');
+
+const sitemap = parseDocument(fs.readFileSync('dist/sitemap.xml', 'utf8'), {xmlMode:true});
+const urls = dom.findAll(n=>n.name==='loc', sitemap.children).map(dom.textContent);
+assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
+for (const address of urls) {
+ const url = new URL(address);
+ const file = 'dist' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : '');
+ assert(fs.existsSync(file), address + ' must map to an output file');
+ assert(!url.searchParams.has('model'), address + ': use the static canonical model path');
+}
+for (const locale of ['', '/en']) {
+ const directory = fs.readFileSync('dist' + locale + '/models/index.html', 'utf8');
+ const main = fs.readFileSync('dist' + locale + '/products.html', 'utf8');
+ assert(main.includes('href="' + locale + '/models/"'));
+ for (const record of importedCatalog) {
+  const url = catalog.modelPageHref(locale === '', record.id);
+  const absolute = 'https://firecomms-cn.com' + url;
+  assert(directory.includes('href="' + url + '"'), url + ': missing from the model directory');
+  assert(urls.includes(absolute), url + ': missing from the sitemap');
+  const html = fs.readFileSync('dist' + url + 'index.html', 'utf8');
+  const doc = parseDocument(html);
+  const title = dom.findOne(n=>n.name==='h1', doc.children);
+  assert(dom.textContent(title).startsWith('Firecomms ' + record.id + ' '));
+  assert(html.includes('rel="canonical" href="' + absolute + '"'));
+  assert(html.includes(record.source));
+  assert.deepEqual(dom.findAll(n=>n.name==='h2', doc.children).map(dom.textContent), locale
+   ? ['Product overview','Key specifications','Selection and differences','Sources','SIMACITY support and contact']
+   : ['产品说明','关键参数','选型差异','资料来源','芯聚服务与联系']);
+ }
+ const legacy = fs.readFileSync('dist' + locale + '/product-detail.html', 'utf8');
+ assert(legacy.includes('content="noindex,follow"'));
+ const unverified = fs.readFileSync('dist' + locale + '/models/fb2m5kpr/index.html', 'utf8');
+ assert(unverified.includes('content="noindex,follow"'));
+ assert(!urls.includes('https://firecomms-cn.com' + locale + '/models/fb2m5kpr/'));
+}
+console.log('通过：132 个原厂条目的中英文静态页面、产品目录直链、页面顺序、canonical 和 sitemap 均已核对。');

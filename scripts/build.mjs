@@ -8,6 +8,7 @@ import sanitizeHtml from 'sanitize-html';
 import { parseDocument } from 'htmlparser2';
 import { findAll, textContent } from 'domutils';
 import catalog from '../assets/js/main.js';
+import { renderModelPages } from './model-pages.mjs';
 
 const root = process.cwd();
 const out = path.join(root, 'dist');
@@ -67,8 +68,7 @@ function sharedHeader(english,alternate) {
  .replace(/(<a href=")\/(?:en\/)?index\.html("[^>]*>\s*(?:English|中文)(?:\s+Chinese)?\s*<\/a>)/g, (_, open, close) => open + alternate + close);
 }
 const cert='/assets/pdf/firecomms-simacity-authorization-2026.pdf';
-const catalogModels = [...new Set(catalog.products.flatMap(product => [product.id, ...(product.datasheetModels || []), ...catalog.productSkus(product.id)]))];
-const modelNames = new Map(catalogModels.map(model => [model.toUpperCase(), model]));
+const modelNames = new Map(catalog.modelIds.map(model => [model.toUpperCase(), model]));
 const brandRelationship = english => english
   ? 'Firecomms is the product brand. Shanghai SIMACITY provides local support with part selection, manufacturer datasheets, sample requests and quotes.'
   : 'Firecomms（飞尔康）是产品品牌，上海芯聚提供本地选型、原厂规格书、样品申请和询价支持。';
@@ -138,6 +138,16 @@ function enhanceSolutions(html, english) {
   return html;
 }
 
+function updateModelLinks(html, english) {
+ return html.replace(/href="(?:https:\/\/(?:www\.)?firecomms-cn\.com)?(?:\/(?:en\/)?|(?:\.\.\/)?)product-detail\.html\?([^"]+)"/g, (link, query) => {
+  const args = new URLSearchParams(query.replace(/&amp;/g, '&'));
+  const model = modelNames.get((args.get('model') || '').toUpperCase());
+  if (!model) return link;
+  const en = args.get('lang') ? args.get('lang') === 'en' : english;
+  return 'href="' + catalog.modelPageHref(!en, model) + '"';
+ });
+}
+
 const enArticles=articles.filter(a=>a.enTitle&&a.enBody).map(a=>({...a,title:a.enTitle,description:a.enDescription,body:sanitizeHtml(md.render(a.enBody),{allowedTags:[...sanitizeHtml.defaults.allowedTags,'img','h1','h2'],allowedAttributes:{...sanitizeHtml.defaults.allowedAttributes,img:['src','alt','title'],a:['href','title']},allowedSchemes:['https','http','mailto','tel'],allowProtocolRelative:false}),url:'/en'+a.url}));
 function page(title,description,url,body,structured='',english=false,alternate='/en/articles/') {
  const zh=english?alternate:url,en=english?url:alternate;
@@ -158,7 +168,7 @@ for(const english of [false,true]) {
   const schema=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,datePublished:a.date,inLanguage:english?'en':'zh-CN',mainEntityOfPage:base+a.url,publisher:{'@type':'Organization',name:english?'Shanghai SIMACITY Technology Co., Ltd.':'上海芯聚电子科技有限公司'},...(a.image?{image:a.image.startsWith('/')?base+a.image:a.image}:{})}).replace(/</g,'\\u003c');
   const mail=`mailto:firecomms@simacity.com.cn?subject=${encodeURIComponent((english?'Technical inquiry: ':'技术咨询：')+a.title)}`;
   const inquiry = articleInquiry(a, english);
-  write(`${a.url.slice(1)}index.html`,page(a.title,a.description,a.url,`<div class="wrap detail"><a class="back" href="${prefix}">← ${english?'Back to technical articles':'返回技术文章'}</a><article class="paper"><time datetime="${a.date}">${english?a.date.slice(0,10):escape(a.displayDate)}</time><h1>${escape(a.title)}</h1><p class="article-service">${brandRelationship(english)}</p>${a.description?`<p class="summary">${escape(a.description)}</p>`:''}${a.image?`<img class="article-cover" src="${escape(a.image)}" alt="${escape(a.title)}">`:''}<div class="prose">${a.body}</div>${inquiry.resources}</article><aside class="cta"><div><p>${english?'Share your link conditions, quantity or sample needs.':'请补充链路工况、数量或样品需求。'}</p></div><a class="button" href="${escape(inquiry.href)}">${escape(inquiry.question)}</a><a href="${escape(mail)}">${english?'Email us':'邮件咨询'}</a><a href="tel:+862162271972">${english?'Call us':'电话咨询'}</a></aside></div>`,`<script type="application/ld+json">${schema}</script>`,english,counterpart));
+  write(`${a.url.slice(1)}index.html`,page(a.title,a.description,a.url,`<div class="wrap detail"><a class="back" href="${prefix}">← ${english?'Back to technical articles':'返回技术文章'}</a><article class="paper"><time datetime="${a.date}">${english?a.date.slice(0,10):escape(a.displayDate)}</time><h1>${escape(a.title)}</h1><p class="article-service">${brandRelationship(english)}</p>${a.description?`<p class="summary">${escape(a.description)}</p>`:''}${a.image?`<img class="article-cover" src="${escape(a.image)}" alt="${escape(a.title)}">`:''}<div class="prose">${updateModelLinks(a.body, english)}</div>${inquiry.resources}</article><aside class="cta"><div><p>${english?'Share your link conditions, quantity or sample needs.':'请补充链路工况、数量或样品需求。'}</p></div><a class="button" href="${escape(inquiry.href)}">${escape(inquiry.question)}</a><a href="${escape(mail)}">${english?'Email us':'邮件咨询'}</a><a href="tel:+862162271972">${english?'Call us':'电话咨询'}</a></aside></div>`,`<script type="application/ld+json">${schema}</script>`,english,counterpart));
  }
 }
 const newsUrls = [];
@@ -185,9 +195,14 @@ for (const english of [false, true]) {
  }
 }
 
+const modelUrls = renderModelPages({ write, page, escape, base, articles, enArticles, brandRelationship });
+
 // Add entries at build time, without replacing tracked existing page source.
 for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.readdirSync(path.join(out,'en')).filter(f=>f.endsWith('.html')).map(f=>'en/'+f)]) {
  const file=path.join(out,name);let html=fs.readFileSync(file,'utf8');
+ const english = name.startsWith('en/');
+ const directory = english ? '/en/models/' : '/models/';
+ const directoryLabel = english ? 'Browse all Firecomms part numbers' : '查看 Firecomms 全部料号';
  html=enhanceHeader(html);
  if (name === 'about.html' || name === 'en/about.html') {
   const english = name.startsWith('en/');
@@ -199,6 +214,18 @@ for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.
    `<li><a href="${newsPrefix}${post.slug}/">${escape(english ? post.titleEn : post.title)}</a></li>`).join(''));
  }
  if (name === 'solutions.html' || name === 'en/solutions.html') html=enhanceSolutions(html, name.startsWith('en/'));
+ if (/(?:^|\/)(?:products|product-index)\.html$/.test(name)) {
+  html=html.replace(/(<main\b[^>]*>)/, `$1<p><a href="${directory}" class="btn btn-outline">${directoryLabel}</a></p>`);
+ }
+ if (/(?:^|\/)product-detail\.html$/.test(name)) {
+  html=html.replace('</head>', '<meta name="robots" content="noindex,follow"></head>');
+  html=html.replace(/(<main\b[^>]*>)/, `$1<noscript><p><a href="${directory}">${directoryLabel}</a></p></noscript>`);
+ }
+ if (/(?:^|\/)cross-ref\.html$/.test(name)) {
+  html=html.replace(/<a\b([^>]*?)href="[^"]*product-detail\.html[^"]*"([^>]*)><code class="fc-code">([A-Z0-9-]+)<\/code><\/a>/g, (link, before, after, model) =>
+   modelNames.has(model) ? `<a${before}href="${catalog.modelPageHref(!english, model)}"${after}><code class="fc-code">${model}</code></a>` : link);
+ }
+ html=updateModelLinks(html, english);
  html=html.replace('</head>','<link rel="stylesheet" href="/site-nav-fix.css"></head>');
  fs.writeFileSync(file,html);
 }
@@ -206,7 +233,6 @@ let sitemap=fs.existsSync(path.join(root,'sitemap.xml'))?fs.readFileSync(path.jo
 sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/firecomms-cn\.com\/articles\/[^]*?<\/url>/g,'');
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/articles/</loc></url>${articles.map(a=>`<url><loc>${base}${a.url}</loc><lastmod>${a.date.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/en/articles/</loc></url>${enArticles.map(a=>`<url><loc>${base}${a.url}</loc></url>`).join('')}</urlset>`);
-const modelUrls = [false, true].flatMap(english => catalogModels.map(model => catalog.modelPageHref(!english, model)));
 sitemap=sitemap.replace('</urlset>', [...modelUrls, ...newsUrls].map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
 write('sitemap.xml',sitemap);
 let commit = process.env.COMMIT_REF;
@@ -214,7 +240,7 @@ if (!commit) {
  try { commit = execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8', stdio:['ignore','pipe','ignore']}).trim(); }
  catch { commit = null; }
 }
-write('release.json', JSON.stringify({commit, manufacturerModels: catalog.products.filter(product => product.manufacturerSource).length, news: news.length}) + '\n');
+write('release.json', JSON.stringify({commit, manufacturerModels: catalog.products.filter(product => product.manufacturerSource).length, modelPagesInSitemap: modelUrls.length - 2, news: news.length}) + '\n');
 // Admin remains reachable; no forced catch-all rewrite is installed.
 let robots=fs.existsSync(path.join(root,'robots.txt'))?fs.readFileSync(path.join(root,'robots.txt'),'utf8'):'User-agent: *\nAllow: /\n';
 if(!robots.includes('Disallow: /admin/')) robots=robots.replace('User-agent: *','User-agent: *\nDisallow: /admin/');
