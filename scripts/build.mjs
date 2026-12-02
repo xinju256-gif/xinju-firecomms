@@ -246,4 +246,17 @@ let robots=fs.existsSync(path.join(root,'robots.txt'))?fs.readFileSync(path.join
 if(!robots.includes('Disallow: /admin/')) robots=robots.replace('User-agent: *','User-agent: *\nDisallow: /admin/');
 if(!robots.includes('Sitemap:')) robots+=`\nSitemap: ${base}/sitemap.xml\n`;
 write('robots.txt',robots);
+// Keep one square SIMACITY icon on every static and generated page.
+function addFavicon(dir) {
+ for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+  const file=path.join(dir,entry.name);
+  if (entry.isDirectory()) { addFavicon(file); continue; }
+  if (!entry.name.endsWith('.html')) continue;
+  let html=fs.readFileSync(file,'utf8');
+  html=html.replace(/\s*<link\s+rel="icon"[^>]*>/gi,'');
+  html=html.replace(/<\/head>/i,'<link rel="icon" type="image/png" href="/favicon.png"></head>');
+  fs.writeFileSync(file,html);
+ }
+}
+addFavicon(out);
 console.log(`构建完成：${articles.length} 篇公开文章；输出目录 dist。`);
