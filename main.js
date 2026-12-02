@@ -27,7 +27,7 @@
       status: "demand",
       statusText: "请核对料号",
       statusTextEn: "Verify part number",
-      desc: "请向上海芯聚核对 FB1M2KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      desc: "请向上海芯聚电子（SIMACITY）核对 FB1M2KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
       descEn: "Confirm the full ordering number for FB1M2KPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
       features: [],
       featuresEn: [],
@@ -109,7 +109,7 @@
       status: "demand",
       statusText: "请核对料号",
       statusTextEn: "Verify part number",
-      desc: "请向上海芯聚核对 FB2M5KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      desc: "请向上海芯聚电子（SIMACITY）核对 FB2M5KPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
       descEn: "Confirm the full ordering number for FB2M5KPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
       features: [],
       featuresEn: [],
@@ -156,7 +156,7 @@
       status: "demand",
       statusText: "请核对料号",
       statusTextEn: "Verify part number",
-      desc: "请向上海芯聚核对 FB1M2LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      desc: "请向上海芯聚电子（SIMACITY）核对 FB1M2LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
       descEn: "Confirm the full ordering number for FB1M2LPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
       features: [],
       featuresEn: [],
@@ -217,7 +217,7 @@
       status: "demand",
       statusText: "请核对料号",
       statusTextEn: "Verify part number",
-      desc: "请向上海芯聚核对 FB2M5LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
+      desc: "请向上海芯聚电子（SIMACITY）核对 FB2M5LPR 的完整订购料号，并索取对应原厂规格书以确认接口、速率和链路条件。",
       descEn: "Confirm the full ordering number for FB2M5LPR with SIMACITY and request the corresponding manufacturer datasheet for interface, rate and link conditions.",
       features: [],
       featuresEn: [],
@@ -743,7 +743,7 @@
       status: "demand",
       statusText: "请确认套件配置",
       statusTextEn: "Confirm kit configuration",
-      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚电子（SIMACITY）协助核对适用的评估板和器材清单。",
       descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
       features: [],
       featuresEn: [],
@@ -767,7 +767,7 @@
       status: "demand",
       statusText: "请确认套件配置",
       statusTextEn: "Confirm kit configuration",
-      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚电子（SIMACITY）协助核对适用的评估板和器材清单。",
       descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
       features: [],
       featuresEn: [],
@@ -791,7 +791,7 @@
       status: "demand",
       statusText: "请确认套件配置",
       statusTextEn: "Confirm kit configuration",
-      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚电子（SIMACITY）协助核对适用的评估板和器材清单。",
       descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
       features: [],
       featuresEn: [],
@@ -815,7 +815,7 @@
       status: "demand",
       statusText: "请确认套件配置",
       statusTextEn: "Confirm kit configuration",
-      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚协助核对适用的评估板和器材清单。",
+      desc: "请提供待验证器件、光纤和主控接口，由上海芯聚电子（SIMACITY）协助核对适用的评估板和器材清单。",
       descEn: "Share the target device, fiber and host interface so SIMACITY can help identify a suitable evaluation board and bill of materials.",
       features: [],
       featuresEn: [],
@@ -1405,7 +1405,7 @@
           '<div style="font-size:2.8rem;margin-bottom:12px;">&#128269;</div>' +
           '<h3 style="color:var(--navy);margin-bottom:10px;">' + (isEmptyEn ? 'No products found' : '未找到匹配产品') + '</h3>' +
           '<p style="color:var(--text-light);font-size:.9rem;">' +
-          (isEmptyEn ? 'Try different keywords or contact SIMACITY technical support.' : '请尝试其他关键词，或联系上海芯聚技术支持。') + '</p></div>';
+          (isEmptyEn ? 'Try different keywords or contact SIMACITY technical support.' : '请尝试其他关键词，或联系上海芯聚电子（SIMACITY）技术支持。') + '</p></div>';
         productList.innerHTML = '<div class="product-list-inner">' + avagoResultHtml + emptyContent + '</div>';
         if (paginationEl) paginationEl.innerHTML = '';
         if (resultMeta) resultMeta.innerHTML = (isEmptyEn ? 'Found <strong>0</strong> products' : '找到 <strong>0</strong> 个产品');
@@ -1721,7 +1721,7 @@
       pdfSectionHtml = ''
         + '<div class="spec-preview-placeholder" style="height:auto;">'
         +   '<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>'
-        +   '<p>' + (isZh ? '请向上海芯聚索取与此料号匹配的原厂规格书。' : 'Ask SIMACITY for the manufacturer datasheet for this part.') + '</p>'
+        +   '<p>' + (isZh ? '请向上海芯聚电子（SIMACITY）索取与此料号匹配的原厂规格书。' : 'Ask SIMACITY for the manufacturer datasheet for this part.') + '</p>'
         +   '<a href="' + datasheetLink + '" class="btn btn-outline" style="font-size:.82rem;padding:10px 20px;">'
         +     (isZh ? '索取原厂规格书' : 'Request Manufacturer Datasheet')
         +   '</a>'
@@ -1733,7 +1733,7 @@
       + '<div class="detail-main">'
       +   '<div class="breadcrumb" style="margin-bottom:24px;">' + breadcrumbHtml + '</div>'
       +   '<h1 style="font-family:var(--font-heading);font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.2;">' + heading + '</h1>'
-      +   '<p class="detail-desc">' + (isZh ? 'Firecomms（飞尔康）是产品品牌，上海芯聚提供本地选型、原厂规格书、样品申请和询价支持。' : 'Firecomms is the product brand. Shanghai SIMACITY provides local support with part selection, manufacturer datasheets, sample requests and quotes.') + '</p>'
+      +   '<p class="detail-desc">' + (isZh ? 'Firecomms（飞尔康）是产品品牌，上海芯聚电子（SIMACITY）提供本地选型、原厂规格书、样品申请和询价支持。' : 'Firecomms is the product brand. Shanghai SIMACITY Electronics provides local support with part selection, manufacturer datasheets, sample requests and quotes.') + '</p>'
       +   (function () {
             var sk = unconfirmedVariant ? [] : (product.skus || (product.datasheetModels || []).filter(function (part) { return !part.includes('x'); }));
             if (!sk.length) return '';
@@ -1768,7 +1768,7 @@
       +   '<section class="contact-mini">'
       +     '<h4>' + (isZh ? '这个型号适合我的链路吗？' : 'Will this part work in my link?') + '</h4>'
       +     '<p>' + (isZh
-        ? '如果你在评估 ' + model + '，请告诉上海芯聚目标速率、光纤类型、链路长度以及另一端的收发器型号。芯聚可协助对照原厂规格书，核对接口和链路条件；需要上板验证时，也可协助申请样品或询价。'
+        ? '如果你在评估 ' + model + '，请告诉上海芯聚电子（SIMACITY）目标速率、光纤类型、链路长度以及另一端的收发器型号。芯聚可协助对照原厂规格书，核对接口和链路条件；需要上板验证时，也可协助申请样品或询价。'
         : 'Evaluating ' + model + '? Share the target data rate, fiber type, link length and far-end transceiver part number. SIMACITY can check the interface and link conditions against the manufacturer datasheet and help with sample requests or quotes for board validation.') + '</p>'
       +     comparisonHtml
       +   '</section>'

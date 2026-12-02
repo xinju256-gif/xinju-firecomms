@@ -73,7 +73,7 @@ export function renderModelPages({ write, page, escape, base, articles, enArticl
         ? (english ? category + ' with ' + differences.join(', ') + '.'
           : '此型号为' + category + '，' + differences.join('，') + '。')
         : supported ? say('此页面对应原厂公开目录中列出的 ' + id + '。', 'This page corresponds to ' + id + ' in the manufacturer’s public catalog.')
-          : say('这是本站历史检索中使用的料号。请向上海芯聚核对完整订购号、产品类别和对应资料。', 'This identifier appears in the site’s historical search. Ask SIMACITY to verify its full ordering code, product category, and documentation.');
+          : say('这是本站历史检索中使用的料号。请向上海芯聚电子（SIMACITY）核对完整订购号、产品类别和对应资料。', 'This identifier appears in the site’s historical search. Ask SIMACITY to verify its full ordering code, product category, and documentation.');
       const verifiedDescription = english ? product.descEn : product.desc;
       const description = (english ? note.introEn : note.intro) || collectionDescription || kitDescription ||
         (verifiedLocal || verifiedFamily || (record && !archived && sameProduct && verifiedDescription && !verifiedDescription.includes(say('原厂目录', 'Firecomms catalog')))
@@ -126,7 +126,7 @@ export function renderModelPages({ write, page, escape, base, articles, enArticl
         record?.source && '<a href="' + escape(record.source) + '">' + say('Firecomms 原厂目录', 'Firecomms manufacturer catalog') + '</a>'
       ].filter(Boolean);
       const sourceHtml = '<div class="model-sources">' + sources.join('') + '</div>' +
-        (!pdf ? '<p>' + say('匹配该条目的规格书可向上海芯聚核对。','Ask SIMACITY for documentation matching this catalog entry.') + '</p>' : '') +
+        (!pdf ? '<p>' + say('匹配该条目的规格书可向上海芯聚电子（SIMACITY）核对。','Ask SIMACITY for documentation matching this catalog entry.') + '</p>' : '') +
         (verifiedLocal ? '<p>' + say('此文件为原厂预发布版 Rev P1。','The document is the manufacturer’s preliminary Rev P1.') + '</p>' : '');
       const contact = escape(catalog.contactHref(!english, [id], say('选型、规格书与询价', 'Selection, datasheet and quote')));
       const section = (name, body) => '<section><h2>' + name + '</h2>' + body + '</section>';

@@ -70,8 +70,8 @@ function sharedHeader(english,alternate) {
 const cert='/assets/pdf/firecomms-simacity-authorization-2026.pdf';
 const modelNames = new Map(catalog.modelIds.map(model => [model.toUpperCase(), model]));
 const brandRelationship = english => english
-  ? 'Firecomms is the product brand. Shanghai SIMACITY provides local support with part selection, manufacturer datasheets, sample requests and quotes.'
-  : 'Firecomms（飞尔康）是产品品牌，上海芯聚提供本地选型、原厂规格书、样品申请和询价支持。';
+  ? 'Firecomms is the product brand. Shanghai SIMACITY Electronics provides local support with part selection, manufacturer datasheets, sample requests and quotes.'
+  : 'Firecomms（飞尔康）是产品品牌，上海芯聚电子（SIMACITY）提供本地选型、原厂规格书、样品申请和询价支持。';
 
 function matchingPdf(model, officialLinks = []) {
   const officialPdf = officialLinks.find(url => {
