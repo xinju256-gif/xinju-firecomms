@@ -257,7 +257,7 @@ function addFavicon(dir) {
   let html=fs.readFileSync(file,'utf8');
   const english=/^<html[^>]*lang=["']en/i.test(html) || /<html[^>]*lang=["']en/i.test(html.slice(0,200));
   for (const app of applications) {
-   html=html.replaceAll('solutions.html#'+app.slug,(english?'/en':'')+'/applications/'+app.slug+'/');
+   html=html.replace(new RegExp('(?:/en/|/)?solutions\\.html#'+app.slug,'g'),(english?'/en':'')+'/applications/'+app.slug+'/');
   }
   if (file===path.join(out,'solutions.html') || file===path.join(out,'en/solutions.html')) {
    html=html.replace(/(<div class="sol-card" id="([^"]+)">[\s\S]*?<div class="sol-card-body">)/g,(all,opening,slug)=>{
