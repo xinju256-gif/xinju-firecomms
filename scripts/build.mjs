@@ -9,6 +9,7 @@ import { parseDocument } from 'htmlparser2';
 import { findAll, textContent } from 'domutils';
 import catalog from '../assets/js/main.js';
 import { renderModelPages } from './model-pages.mjs';
+import { applications, renderApplications } from './application-pages.mjs';
 
 const root = process.cwd();
 const out = path.join(root, 'dist');
@@ -196,6 +197,7 @@ for (const english of [false, true]) {
 }
 
 const modelUrls = renderModelPages({ write, page, escape, base, articles, enArticles, brandRelationship });
+const applicationUrls = renderApplications({ write, page, escape, base });
 
 // Add entries at build time, without replacing tracked existing page source.
 for(const name of [...fs.readdirSync(out).filter(f=>f.endsWith('.html')), ...fs.readdirSync(path.join(out,'en')).filter(f=>f.endsWith('.html')).map(f=>'en/'+f)]) {
@@ -233,7 +235,7 @@ let sitemap=fs.existsSync(path.join(root,'sitemap.xml'))?fs.readFileSync(path.jo
 sitemap=sitemap.replace(/<url>\s*<loc>https:\/\/firecomms-cn\.com\/articles\/[^]*?<\/url>/g,'');
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/articles/</loc></url>${articles.map(a=>`<url><loc>${base}${a.url}</loc><lastmod>${a.date.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);
 sitemap=sitemap.replace('</urlset>',`<url><loc>${base}/en/articles/</loc></url>${enArticles.map(a=>`<url><loc>${base}${a.url}</loc></url>`).join('')}</urlset>`);
-sitemap=sitemap.replace('</urlset>', [...modelUrls, ...newsUrls].map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
+sitemap=sitemap.replace('</urlset>', [...modelUrls, ...newsUrls, ...applicationUrls].map(url => `<url><loc>${base}${escape(url)}</loc></url>`).join('') + '</urlset>');
 write('sitemap.xml',sitemap);
 let commit = process.env.COMMIT_REF;
 if (!commit) {
@@ -253,6 +255,16 @@ function addFavicon(dir) {
   if (entry.isDirectory()) { addFavicon(file); continue; }
   if (!entry.name.endsWith('.html')) continue;
   let html=fs.readFileSync(file,'utf8');
+  const english=/^<html[^>]*lang=["']en/i.test(html) || /<html[^>]*lang=["']en/i.test(html.slice(0,200));
+  for (const app of applications) {
+   html=html.replaceAll('solutions.html#'+app.slug,(english?'/en':'')+'/applications/'+app.slug+'/');
+  }
+  if (file===path.join(out,'solutions.html') || file===path.join(out,'en/solutions.html')) {
+   html=html.replace(/(<div class="sol-card" id="([^"]+)">[\s\S]*?<div class="sol-card-body">)/g,(all,opening,slug)=>{
+    const app=applications.find(a=>a.slug===slug);
+    return app ? opening+'<p><a href="'+(english?'/en':'')+'/applications/'+slug+'/">'+(english?'Explore specific applications →':'查看细分应用 →')+'</a></p>' : opening;
+   });
+  }
   html=html.replace(/\s*<link\s+rel="icon"[^>]*>/gi,'');
   html=html.replace(/<\/head>/i,'<link rel="icon" type="image/png" href="/favicon.png"></head>');
   fs.writeFileSync(file,html);
