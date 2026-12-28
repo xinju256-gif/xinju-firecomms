@@ -16,12 +16,16 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import socket, ssl, time
+          import socket, ssl, time, sys
+          def report(kind, error, trace):
+              print(f"::error::{kind.__name__}: {error}")
+              sys.__excepthook__(kind, error, trace)
+          sys.excepthook = report
           host = 'firecomms-cn.com'
           with socket.create_connection((host, 443), timeout=20) as sock:
               with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as tls:
                   expiry = tls.getpeercert()['notAfter']
                   print(host, expiry)
                   if ssl.cert_time_to_seconds(expiry) - time.time() <= 14 * 86400:
-                      raise SystemExit('TLS certificate expires within 14 days')
+                      raise RuntimeError('TLS certificate expires within 14 days')
           PY
