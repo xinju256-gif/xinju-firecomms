@@ -25,7 +25,7 @@ jobs:
           with socket.create_connection((host, 443), timeout=20) as sock:
               with ssl.create_default_context().wrap_socket(sock, server_hostname=host) as tls:
                   expiry = tls.getpeercert()['notAfter']
-                  print(host, expiry)
+                  print(f"::notice::{host} expires {expiry}")
                   if ssl.cert_time_to_seconds(expiry) - time.time() <= 14 * 86400:
                       raise RuntimeError('TLS certificate expires within 14 days')
           PY
