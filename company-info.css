@@ -11,28 +11,26 @@
 
 .footer-support {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 26px;
-  margin: 0 0 40px;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 0;
   color: #bfd3e7;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: .875rem;
+  line-height: 1.55;
+  text-align: left;
 }
-.footer-support img { background: white; padding: 6px; }
+.footer-support img {
+  width: clamp(112px, 10vw, 132px);
+  height: auto;
+  flex: none;
+  margin: 0;
+  background: white;
+  padding: 5px;
+}
 .footer-support strong {
   display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  text-wrap: balance;
   color: white;
-  margin: 4px 0 18px;
-  font-size: 24px;
-}
-@media (max-width: 640px) {
-  .footer-support {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-    font-size: 16px;
-  }
-  .footer-support strong { font-size: 20px; margin: 0 0 6px; }
 }
